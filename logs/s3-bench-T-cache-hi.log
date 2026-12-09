@@ -1,0 +1,3 @@
+  T-cache-hi c=192: ttft p95 0.820s, itl p95 27.9ms, 6416.4 tok/s, errors 0
+  T-cache-hi c=256: ttft p95 1.080s, itl p95 35.0ms, 7061.0 tok/s, errors 0
+bench: T-cache-hi: sessions per GPU at the target = 192 (server start 81.0 s)

@@ -1,0 +1,26 @@
+\begin{tabular}{@{}l rrrrr r r r rr@{}}
+\toprule
+ & \multicolumn{5}{c}{Route correct (\%), rules, all 3,926 items} & Decl. & Crit. & \multicolumn{3}{c}{Judge (GPT)} \\
+\cmidrule(lr){2-6}\cmidrule(lr){9-11}
+System & All & B77 & Bitext & Behav. & French & rec.\,\% & \% & Core & Qual. & Comp.\,\% \\
+\midrule
+Teacher 7B & 79.1 & 82.4 & 74.8 & 54.5 & 70.8 & 12 & 4.4 & 3.47 & 3.49 & 88 \\
+Teacher 7B AWQ & 77.4 & 80.3 & 72.8 & 58.2 & 65.5 & 33 & 3.9 & 3.24 & 3.39 & 85 \\
+R retrieval & 49.8 & 45.7 & 97.5 & 30.2 & 42.1 & 0 & 4.2 & 1.91 & -- & -- \\
+\addlinespace[2pt]
+B0 prompted 0.5B & \multicolumn{5}{c}{no valid routing line} & -- & 7.8 & 1.92 & 1.91 & 70 \\
+B0 prompted 360M & \multicolumn{5}{c}{no valid routing line} & -- & 18.3 & 1.54 & -- & -- \\
+B1 gold SFT & 64.5$\pm$2.7 & 62.8$\pm$3.4 & 99.5$\pm$0.4 & 31.8$\pm$1.3 & 65.5$\pm$0.6 & 0 & 2.9 & 2.18 & 2.27 & 64 \\
+\addlinespace[2pt]
+S1 SeqKD, Bitext & 64.7$\pm$0.5 & 65.4$\pm$0.9 & 74.8$\pm$0.3 & 45.8$\pm$2.5 & 60.2$\pm$1.0 & 0 & 0.5 & 2.84 & 2.95 & 86 \\
+S2 SeqKD & 78.2$\pm$0.3 & 81.7$\pm$0.5 & 75.8$\pm$0.6 & 48.0 & 69.0$\pm$0.6 & 0 & 0.1 & 3.20 & 3.27 & 88 \\
+S3 token KD & 78.7$\pm$0.2 & 82.2$\pm$0.1 & 76.6$\pm$0.6 & 48.0$\pm$1.3 & 69.6$\pm$0.6 & 0 & 0.2 & 3.26 & 3.31 & 87 \\
+S6 token KD + fix & 81.9$\pm$0.2 & 83.4$\pm$0.2 & 76.3$\pm$0.5 & 76.2$\pm$0.6 & 76.0$\pm$1.0 & 54 & 0.1 & 3.35 & 3.42 & 89 \\
+\addlinespace[2pt]
+S2 SmolLM2-360M & 76.8 & 79.9 & 76.5 & 53.5 & 60.2 & 2 & 0.7 & 2.99 & -- & -- \\
+S5 1.5B & 78.4 & 81.7 & 75.2 & 51.3 & 69.6 & 2 & 0.3 & 3.30 & -- & -- \\
+\addlinespace[2pt]
+S3 4-bit & 79.1 & 82.8 & 76.5 & 48.7 & 67.8 & 0 & 0.1 & 3.25 & -- & -- \\
+S6 4-bit & 82.3 & 83.7 & 76.2 & 77.8 & 78.9 & 54 & 0.1 & 3.38 & 3.43 & 90 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,7 @@
+codex retest: 25 calls planned, 25 to run, 4 at a time
+  5/25 calls done, 180 grades, 0 failed, 1.4 min
+  10/25 calls done, 354 grades, 0 failed, 2.3 min
+  15/25 calls done, 531 grades, 0 failed, 3.0 min
+  20/25 calls done, 700 grades, 0 failed, 3.8 min
+  25/25 calls done, 847 grades, 0 failed, 4.6 min
+{"judge": "codex", "set": "retest", "ok": 25, "failed": 0, "units": 847, "minutes": 4.6}

@@ -1,0 +1,126 @@
+{"call": "c0000", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 15.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.07128200000000001, "in": 10934, "out": 2755, "ms": 14533}
+{"call": "c0001", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 27.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.11167550000000001, "in": 25588, "out": 5346, "ms": 26479}
+{"call": "c0003", "set": "main", "attempt": 0, "n": 40, "got": 40, "s": 15.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0667773, "in": 11371, "out": 2829, "ms": 14792}
+{"call": "c0004", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 16.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.062093300000000004, "in": 10490, "out": 2713, "ms": 15168}
+{"call": "c0005", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 27.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0955059, "in": 21658, "out": 5248, "ms": 26292}
+{"call": "c0007", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 14.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0547233, "in": 9060, "out": 2548, "ms": 14216}
+{"call": "c0002", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 35.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.10449440000000002, "in": 22370, "out": 6098, "ms": 34314}
+{"call": "c0006", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 27.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0894917, "in": 20573, "out": 5150, "ms": 26883}
+{"call": "c0008", "set": "main", "attempt": 0, "n": 40, "got": 40, "s": 15.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0611753, "in": 9893, "out": 2860, "ms": 15094}
+{"call": "c0009", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 15.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0632053, "in": 10678, "out": 2749, "ms": 14675}
+{"call": "c0010", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 14.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0587893, "in": 9824, "out": 2649, "ms": 14011}
+{"call": "c0011", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 15.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.060165300000000005, "in": 9868, "out": 2769, "ms": 14728}
+{"call": "c0013", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 14.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.057751300000000005, "in": 9917, "out": 2508, "ms": 13781}
+{"call": "c0012", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 26.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0981803, "in": 23388, "out": 5176, "ms": 26196}
+{"call": "c0014", "set": "main", "attempt": 0, "n": 33, "got": 33, "s": 23.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.08318510000000001, "in": 20836, "out": 4443, "ms": 23297}
+{"call": "c0015", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 27.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.11068800000000001, "in": 27276, "out": 5393, "ms": 26783}
+{"call": "c0016", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 25.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0923021, "in": 22015, "out": 4887, "ms": 25027}
+{"call": "c0017", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 28.1, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0975086, "in": 22278, "out": 5320, "ms": 27542}
+{"call": "c0018", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 25.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0950735, "in": 22817, "out": 4997, "ms": 25085}
+{"call": "c0020", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 14.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.06141730000000001, "in": 10061, "out": 2817, "ms": 14136}
+{"call": "c0019", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 25.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0970029, "in": 23419, "out": 5056, "ms": 25236}
+{"call": "c0022", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 15.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.059651300000000004, "in": 9727, "out": 2774, "ms": 14792}
+{"call": "c0023", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 15.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0581493, "in": 9774, "out": 2605, "ms": 15098}
+{"call": "c0021", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 25.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.09795100000000001, "in": 24182, "out": 5002, "ms": 25010}
+{"call": "c0025", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 15.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0546993, "in": 8799, "out": 2650, "ms": 14824}
+{"call": "c0026", "set": "main", "attempt": 0, "n": 34, "got": 34, "s": 14.3, "models": ["claude-sonnet-5-5"], "cost_usd": 0.058681300000000006, "in": 10217, "out": 2481, "ms": 13642}
+{"call": "c0024", "set": "main", "attempt": 0, "n": 34, "got": 34, "s": 24.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.09285689999999999, "in": 23521, "out": 4663, "ms": 23829}
+{"call": "c0027", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 25.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.07127529999999999, "in": 9233, "out": 4134, "ms": 24937}
+{"call": "c0030", "set": "main", "attempt": 0, "n": 40, "got": 40, "s": 15.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0597993, "in": 9859, "out": 2736, "ms": 14354}
+{"call": "c0029", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 25.1, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0909635, "in": 21093, "out": 4948, "ms": 24601}
+{"call": "c0028", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 28.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.1056142, "in": 24993, "out": 5550, "ms": 28040}
+{"call": "c0034", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 15.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.056433300000000006, "in": 9140, "out": 2687, "ms": 14379}
+{"call": "c0032", "set": "main", "attempt": 0, "n": 34, "got": 34, "s": 24.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0940192, "in": 22123, "out": 4856, "ms": 24012}
+{"call": "c0031", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 27.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.1009435, "in": 23464, "out": 5411, "ms": 27004}
+{"call": "c0033", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 28.2, "models": ["claude-sonnet-5-5"], "cost_usd": 0.1012354, "in": 23099, "out": 5500, "ms": 27740}
+{"call": "c0035", "set": "main", "attempt": 0, "n": 31, "got": 31, "s": 13.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0541833, "in": 9645, "out": 2260, "ms": 12320}
+{"call": "c0036", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 14.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0590773, "in": 9981, "out": 2615, "ms": 13778}
+{"call": "c0037", "set": "main", "attempt": 0, "n": 39, "got": 38, "s": 14.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0625093, "in": 10684, "out": 2677, "ms": 14232}
+{"call": "c0038", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 15.3, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0591913, "in": 9887, "out": 2664, "ms": 14567}
+{"call": "c0040", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 14.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.05392330000000001, "in": 8495, "out": 2694, "ms": 14185}
+{"call": "c0041", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 15.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.06258530000000001, "in": 10328, "out": 2827, "ms": 15042}
+{"call": "c0039", "set": "main", "attempt": 0, "n": 32, "got": 32, "s": 23.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0871244, "in": 21307, "out": 4560, "ms": 23040}
+{"call": "c0042", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 15.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0610813, "in": 10282, "out": 2695, "ms": 14771}
+{"call": "c0044", "set": "main", "attempt": 0, "n": 34, "got": 34, "s": 13.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.05371530000000001, "in": 9058, "out": 2448, "ms": 12420}
+{"call": "c0045", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 13.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0603593, "in": 10764, "out": 2430, "ms": 12731}
+{"call": "c0046", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 13.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.05836530000000001, "in": 10068, "out": 2509, "ms": 12850}
+{"call": "c0043", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 27.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.1042605, "in": 25226, "out": 5385, "ms": 26759}
+{"call": "c0047", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 28.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.1004921, "in": 22463, "out": 5558, "ms": 27972}
+{"call": "c0048", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 28.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.1012255, "in": 21576, "out": 5586, "ms": 27717}
+{"call": "c0049", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 27.1, "models": ["claude-sonnet-5-5"], "cost_usd": 0.09830730000000001, "in": 22512, "out": 5348, "ms": 26434}
+{"call": "c0050", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 28.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.10052739999999999, "in": 22455, "out": 5562, "ms": 27736}
+{"call": "c0051", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 15.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.05895929999999999, "in": 10004, "out": 2594, "ms": 14297}
+{"call": "c0053", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 16.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.060975299999999996, "in": 10008, "out": 2794, "ms": 16213}
+{"call": "c0054", "set": "main", "attempt": 0, "n": 34, "got": 34, "s": 14.1, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0556073, "in": 9571, "out": 2432, "ms": 13309}
+{"call": "c0052", "set": "main", "attempt": 0, "n": 33, "got": 33, "s": 25.2, "models": ["claude-sonnet-5-5"], "cost_usd": 0.09098049999999999, "in": 21324, "out": 4908, "ms": 24697}
+{"call": "c0055", "set": "main", "attempt": 0, "n": 33, "got": 33, "s": 25.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0896599, "in": 21295, "out": 4793, "ms": 24874}
+{"call": "c0057", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 15.2, "models": ["claude-sonnet-5-5"], "cost_usd": 0.062039300000000006, "in": 10564, "out": 2678, "ms": 14434}
+{"call": "c0058", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 14.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.05736530000000001, "in": 9658, "out": 2573, "ms": 13319}
+{"call": "c0056", "set": "main", "attempt": 0, "n": 32, "got": 32, "s": 23.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0853319, "in": 20102, "out": 4619, "ms": 23248}
+{"call": "c0060", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 15.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0630133, "in": 10355, "out": 2859, "ms": 15112}
+{"call": "c0062", "set": "main", "attempt": 0, "n": 32, "got": 32, "s": 13.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0550933, "in": 9630, "out": 2357, "ms": 12639}
+{"call": "c0059", "set": "main", "attempt": 0, "n": 34, "got": 34, "s": 25.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0951122, "in": 23068, "out": 4950, "ms": 25326}
+{"call": "c0061", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 25.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0930377, "in": 22014, "out": 4975, "ms": 24947}
+{"call": "c0065", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 14.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0624793, "in": 10789, "out": 2632, "ms": 13602}
+{"call": "c0063", "set": "main", "attempt": 0, "n": 32, "got": 32, "s": 24.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.09323290000000001, "in": 22419, "out": 4728, "ms": 23840}
+{"call": "c0066", "set": "main", "attempt": 0, "n": 37, "got": 37, "s": 15.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0583813, "in": 9492, "out": 2741, "ms": 14640}
+{"call": "c0064", "set": "main", "attempt": 0, "n": 34, "got": 34, "s": 25.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.090897, "in": 20927, "out": 4959, "ms": 25230}
+{"call": "c0070", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 14.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0611973, "in": 10626, "out": 2569, "ms": 13656}
+{"call": "c0068", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 27.3, "models": ["claude-sonnet-5-5"], "cost_usd": 0.1009112, "in": 23764, "out": 5349, "ms": 26611}
+{"call": "c0067", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 28.2, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0999651, "in": 22720, "out": 5461, "ms": 27531}
+{"call": "c0069", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 26.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.09018939999999999, "in": 21583, "out": 4994, "ms": 26106}
+{"call": "c0071", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 14.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0540813, "in": 8652, "out": 2647, "ms": 13877}
+{"call": "c0073", "set": "main", "attempt": 0, "n": 33, "got": 33, "s": 13.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0544313, "in": 9582, "out": 2310, "ms": 12669}
+{"call": "c0072", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 15.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.059211299999999994, "in": 9637, "out": 2766, "ms": 15016}
+{"call": "c0074", "set": "main", "attempt": 0, "n": 39, "got": 39, "s": 16.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0634113, "in": 10167, "out": 2974, "ms": 16244}
+{"call": "c0075", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 14.9, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0597753, "in": 9978, "out": 2686, "ms": 14283}
+{"call": "c0077", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 14.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0592053, "in": 10088, "out": 2585, "ms": 13839}
+{"call": "c0076", "set": "main", "attempt": 0, "n": 40, "got": 40, "s": 29.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.105669, "in": 24511, "out": 5650, "ms": 28341}
+{"call": "c0078", "set": "main", "attempt": 0, "n": 34, "got": 33, "s": 24.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0937826, "in": 24129, "out": 4636, "ms": 23265}
+{"call": "c0079", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 27.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0972402, "in": 21342, "out": 5471, "ms": 27298}
+{"call": "c0082", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 14.2, "models": ["claude-sonnet-5-5"], "cost_usd": 0.05320130000000001, "in": 8717, "out": 2533, "ms": 13486}
+{"call": "c0080", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 27.5, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0866258, "in": 19227, "out": 5137, "ms": 26941}
+{"call": "c0083", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 15.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0632873, "in": 10666, "out": 2762, "ms": 14631}
+{"call": "c0084", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 14.0, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0546433, "in": 9170, "out": 2496, "ms": 13366}
+{"call": "c0081", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 28.7, "models": ["claude-sonnet-5-5"], "cost_usd": 0.095499, "in": 33794, "out": 5218, "ms": 28162}
+{"call": "c0086", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 17.1, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0697799, "in": 21710, "out": 3029, "ms": 16483}
+{"call": "c0085", "set": "main", "attempt": 0, "n": 38, "got": 38, "s": 28.3, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0987417, "in": 21278, "out": 5637, "ms": 27827}
+{"call": "c0088", "set": "main", "attempt": 0, "n": 34, "got": 33, "s": 24.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0871506, "in": 20028, "out": 4802, "ms": 23720}
+{"call": "c0089", "set": "main", "attempt": 0, "n": 35, "got": 35, "s": 15.6, "models": ["claude-sonnet-5-5"], "cost_usd": 0.053101300000000004, "in": 8677, "out": 2539, "ms": 14965}
+{"call": "c0087", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 29.8, "models": ["claude-sonnet-5-5"], "cost_usd": 0.09626420000000001, "in": 33979, "out": 5272, "ms": 29167}
+{"call": "c0090", "set": "main", "attempt": 0, "n": 32, "got": 32, "s": 23.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0859308, "in": 20888, "out": 4524, "ms": 22838}
+{"call": "c0091", "set": "main", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 14.0}
+{"call": "c0094", "set": "main", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.4}
+{"call": "c0092", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 14.2, "models": ["claude-sonnet-5-5"], "cost_usd": 0.055341299999999996, "in": 9297, "out": 2515, "ms": 13615}
+{"call": "c0095", "set": "main", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.4}
+{"call": "c0093", "set": "main", "attempt": 0, "n": 36, "got": 36, "s": 14.4, "models": ["claude-sonnet-5-5"], "cost_usd": 0.0521733, "in": 8490, "out": 2521, "ms": 13618}
+{"call": "c0096", "set": "main", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.2}
+{"call": "c0091", "set": "main", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.6}
+{"call": "c0094", "set": "main", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 2.1}
+{"call": "c0095", "set": "main", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.7}
+{"call": "c0096", "set": "main", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.4}
+{"call": "c0091", "set": "main", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.5}
+{"call": "p0002", "set": "pairwise", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.2}
+{"call": "p0003", "set": "pairwise", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.5}
+{"call": "p0001", "set": "pairwise", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.8}
+{"call": "p0000", "set": "pairwise", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.9}
+{"call": "p0003", "set": "pairwise", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.3}
+{"call": "p0002", "set": "pairwise", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.6}
+{"call": "p0001", "set": "pairwise", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.6}
+{"call": "p0000", "set": "pairwise", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 2.5}
+{"call": "p0003", "set": "pairwise", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.8}
+{"call": "p0002", "set": "pairwise", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.8}
+{"call": "p0001", "set": "pairwise", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.7}
+{"call": "p0000", "set": "pairwise", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.5}
+{"call": "c0000", "set": "retest", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.5}
+{"call": "c0001", "set": "retest", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.6}
+{"call": "c0002", "set": "retest", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 2.0}
+{"call": "c0003", "set": "retest", "attempt": 0, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 2.2}
+{"call": "c0000", "set": "retest", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.4}
+{"call": "c0002", "set": "retest", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.2}
+{"call": "c0003", "set": "retest", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.3}
+{"call": "c0001", "set": "retest", "attempt": 1, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 2.1}
+{"call": "c0000", "set": "retest", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.7}
+{"call": "c0003", "set": "retest", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.4}
+{"call": "c0001", "set": "retest", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 1.5}
+{"call": "c0002", "set": "retest", "attempt": 2, "error": "error result: You've hit your 5-hour limit \u00b7 resets 5:50pm (America/Toronto) 429", "s": 3.9}

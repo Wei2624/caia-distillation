@@ -1,0 +1,8 @@
+{
+  "model": "runs/S2-s0/final",
+  "scheme": "W4A16",
+  "calibration_sequences": 256,
+  "seconds": 28.6,
+  "weights_gb": 0.457,
+  "out": "runs/S2-s0-gptq/final"
+}

@@ -1,0 +1,23 @@
+claude retest: 25 calls planned, 25 to run, 4 at a time
+  c0000 attempt 0: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0001 attempt 0: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0002 attempt 0: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0003 attempt 0: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0000 attempt 1: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0002 attempt 1: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0003 attempt 1: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0001 attempt 1: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  c0000 attempt 2: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  usage limit reached: stopping; rerun later to resume from the cache
+  5/25 calls done, 0 grades, 0 failed, 6.1 min
+  10/25 calls done, 0 grades, 0 failed, 6.1 min
+  15/25 calls done, 0 grades, 0 failed, 6.1 min
+  20/25 calls done, 0 grades, 0 failed, 6.1 min
+  c0003 attempt 2: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  usage limit reached: stopping; rerun later to resume from the cache
+  c0001 attempt 2: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  usage limit reached: stopping; rerun later to resume from the cache
+  c0002 attempt 2: error result: You've hit your 5-hour limit · resets 5:50pm (America/Toronto) 429
+  usage limit reached: stopping; rerun later to resume from the cache
+  25/25 calls done, 0 grades, 0 failed, 6.1 min
+{"judge": "claude", "set": "retest", "ok": 0, "failed": 0, "units": 0, "minutes": 6.1}

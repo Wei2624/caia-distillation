@@ -1,0 +1,36 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 163/290 [00:00<00:00, 1629.24it/s]Loading weights:  57%|█████▋    | 166/290 [00:00<00:00, 1657.20it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1615.82it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1760.76it/s]
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "params_b": 0.494,
+  "vocab": 151936,
+  "micro_batch": 4,
+  "seq_len": 512,
+  "grad_ckpt": false,
+  "steps": 40,
+  "tokens_per_s": 8961.4,
+  "step_s": 0.229,
+  "peak_mem_gb": 14.66,
+  "loss_finite": true,
+  "task": "small",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.13.0+cu129",
+  "gpu_total_gb": 42.4
+}
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "params_b": 0.494,
+  "vocab": 151936,
+  "micro_batch": 4,
+  "seq_len": 512,
+  "grad_ckpt": false,
+  "steps": 40,
+  "tokens_per_s": 9125.7,
+  "step_s": 0.224,
+  "peak_mem_gb": 14.66,
+  "loss_finite": true,
+  "task": "small",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.13.0+cu129",
+  "gpu_total_gb": 42.4
+}

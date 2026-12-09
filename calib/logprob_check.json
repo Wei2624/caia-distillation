@@ -1,0 +1,13 @@
+{
+  "verdict": "WARN",
+  "positions": 530,
+  "median_abs_logprob_diff": 0.0869,
+  "p95_abs_logprob_diff": 0.2513,
+  "mean_top20_overlap": 0.9853,
+  "greedy_token_is_hf_argmax": 0.9906,
+  "top20_mass_hf_mean": 0.9984,
+  "top20_mass_hf_p05": 0.9939,
+  "top20_mass_vllm_mean": 0.9983,
+  "looks_renormalised": false,
+  "note": "bf16 kernels differ between vLLM and Transformers, so small differences are expected."
+}

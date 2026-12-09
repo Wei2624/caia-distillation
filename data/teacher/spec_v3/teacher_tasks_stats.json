@@ -1,0 +1,13 @@
+{
+  "engine_start_s": 24.9,
+  "validate_A_s": 3.6,
+  "validate_A_out_tokens": 14597.0,
+  "validate_B_s": 3.9,
+  "validate_B_out_tokens": 12422.0,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "jobs": [
+    "validate"
+  ],
+  "failed": [],
+  "dry_run": false
+}

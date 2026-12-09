@@ -1,0 +1,6 @@
+  T-cache c=1: ttft p95 0.024s, itl p95 12.2ms, 81.4 tok/s, errors 0
+  T-cache c=4: ttft p95 0.041s, itl p95 12.0ms, 328.4 tok/s, errors 0
+  T-cache c=16: ttft p95 0.083s, itl p95 12.8ms, 1204.3 tok/s, errors 0
+  T-cache c=64: ttft p95 0.279s, itl p95 17.0ms, 3561.1 tok/s, errors 0
+  T-cache c=128: ttft p95 0.531s, itl p95 21.8ms, 5573.4 tok/s, errors 0
+bench: T-cache: sessions per GPU at the target = 128 (server start 81.0 s)

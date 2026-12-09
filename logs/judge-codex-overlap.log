@@ -1,0 +1,17 @@
+codex overlap: 73 calls planned, 71 to run, 3 at a time
+  5/71 calls done, 180 grades, 0 failed, 1.6 min
+  10/71 calls done, 359 grades, 0 failed, 3.1 min
+  15/71 calls done, 529 grades, 0 failed, 3.9 min
+  20/71 calls done, 709 grades, 0 failed, 5.4 min
+  25/71 calls done, 884 grades, 0 failed, 6.9 min
+  30/71 calls done, 1057 grades, 0 failed, 7.9 min
+  35/71 calls done, 1233 grades, 0 failed, 9.3 min
+  40/71 calls done, 1412 grades, 0 failed, 10.9 min
+  45/71 calls done, 1586 grades, 0 failed, 11.7 min
+  50/71 calls done, 1760 grades, 0 failed, 13.4 min
+  55/71 calls done, 1932 grades, 0 failed, 14.6 min
+  60/71 calls done, 2109 grades, 0 failed, 15.8 min
+  65/71 calls done, 2288 grades, 0 failed, 17.2 min
+  70/71 calls done, 2439 grades, 0 failed, 18.2 min
+  71/71 calls done, 2474 grades, 0 failed, 18.6 min
+{"judge": "codex", "set": "overlap", "ok": 71, "failed": 0, "units": 2474, "minutes": 18.6}

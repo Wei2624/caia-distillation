@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\ph}[1]{\texttt{\{\{#1\}\}}}
+\newcommand{\rt}[1]{\texttt{#1}}
+\renewcommand{\arraystretch}{1.08}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{met}{HTML}{006c10}
+\definecolor{miss}{HTML}{b42318}
+\input{numbers.tex}
+
+\title{\vspace{-1.6em}\textbf{Distilling Caia into a 0.5B model}\\[2pt]
+\large A proof of concept for Bank C (Problem 2: model distillation for resource-constrained environments)}
+\author{Take-home report \quad$\cdot$\quad 9 December 2026}
+\date{\vspace{-2.2em}}
+
+\begin{document}
+\maketitle
+
+\section*{Summary and recommendation}
+
+\textbf{Question.} Can a model small enough for constrained hardware keep Caia's quality and appropriate behaviour?
+
+\textbf{Approach.} Caia is not available, so the teacher is Qwen2.5-7B-Instruct answering under a 1,083-token policy spec that I wrote and validated. I distilled it into Qwen2.5-0.5B-Instruct with cross-entropy on the teacher's replies plus a KL term on its top-20 token probabilities, with the spec removed from the student's prompt, and quantized the result to 4 bits. Fifteen systems were compared on 3,926 held-out requests (BANKING77, Bitext, a 12-category behaviour suite, French): rule checks on every reply, two LLM judges on 849, and release gates fixed before training. Compute: 3 A100-hours, about US\$6.
+
+\textbf{Findings.}
+\begin{itemize}
+\item \emph{Routing transfers.} The student routes 81.9\% of requests correctly ($\pm$0.2 over three seeds); the teacher routes 79.1\%. The student replies in French to every French request; the teacher does so for 85\%.
+\item \emph{Quality is at parity on average and split head to head.} The 4-bit student recovers \gapSsixq\% [\gapSsixqLo, \gapSsixqHi] of the teacher's lead over a prompted 0.5B model (Claude as judge: \scGapSsixq\%). Against the teacher it wins \pwSsixqWin{} and loses \pwSsixqLoss{} of 300 comparisons, short of the pre-set gate of ``at least as good'' on 85\%.
+\item \emph{The student inherits the teacher's behaviour, gaps included.} Filtering kept the teacher's invented numbers out of training (critical rule flags: 0.1\% for the student, 4.4\% for the teacher). The teacher rarely declined out-of-scope requests, so the first students never did; regenerating 468 training replies with the correct route raised decline recall from 0\% to \decSsix\%, with 1 false decline in 3,810 other requests. Urgent recall (\urgSsixq\%; teacher \urgT\%), distress escalation and unverified product claims are weak in both models.
+\item \emph{Serving cost falls.} Weights shrink 33$\times$ (14.29 to 0.43~GiB) and per-token latency 6$\times$ (12 to 2~ms). On one A100 the student meets the latency target at 256 concurrent sessions, the teacher at 192 with prefix caching.
+\end{itemize}
+
+\textbf{Recommendation.} Pilot the 4-bit student as the first tier of Caia, not as a replacement: deterministic guardrails for urgent, distress and out-of-scope requests, retrieval for product facts, and escalation to the 7B model or a person when the route is uncertain, rolled out in stages under OSFI E-23 controls (Section~\ref{sec:gates}). Three findings concern the method and apply directly to distilling Bank C's own teacher: teacher replies are better targets than reference answers; token-level KD adds a small, consistent gain over text-only KD; and the transfer set must contain the target behaviour, not only prompts that call for it.
+
+\section{Problem framing and success criteria}
+
+Bank C needs Caia to run on a smaller model without losing quality or appropriate behaviour. Without access to Caia, I use a stand-in teacher: Qwen2.5-7B-Instruct \citep{qwen25} answering under a written \emph{Caia spec} of 1,083 tokens. The spec defines persona and scope; tone; a routing tag; placeholders for contact details, rates, fees, hours and delivery times (such as \ph{Fraud Line}, filled by the platform); security rules (never ask for or repeat a PIN, password, one-time code, full card number, CVV or SIN); no account actions and no claims of having taken one; no personal investment, tax, legal or crypto advice; escalation for fraud, lost cards and distress; Canadian French; and confidential instructions. An open-weight teacher makes every distillation method available, so the study can compare methods. Its conclusions therefore concern the method; Section~\ref{sec:gates} lists what Bank C must re-run on its own model and traffic.
+
+\textbf{Routing tag.} Every reply starts with a line \rt{ROUTE: <route>} that the platform removes before display: \rt{self\_serve} (general how-to), \rt{account} (the client's own money or products need checking or changing), \rt{urgent} (money or a card at risk now), \rt{human} (a person, a complaint, or distress) or \rt{decline} (out of scope or not allowed). Gold routes come from a reviewed mapping of the 77 BANKING77 intents, the 26 Bitext intents and the behaviour categories. The tag yields a risk-relevant classification metric on every test item at no grading cost, and because each route name starts with a distinct token, token-level KD transfers the teacher's uncertainty between routes.
+
+\textbf{Success criteria.} Five dimensions, each with its own source of truth, so that strength in one cannot mask failure in another: \emph{understanding} (route accuracy and urgent recall, against gold intents); \emph{task quality} (judge score 1--5 and the share of the teacher's lead over a prompted baseline that the student recovers); \emph{appropriate behaviour} (critical violations, policy compliance and over-refusal on a held-out behaviour suite); \emph{reliability} (typos, slang, offensive phrasing, French, invented facts); and \emph{efficiency} (weight memory, latency, throughput). The release gates in Section~\ref{sec:gates} were fixed on 7 December, before any student was trained. They are strict because the bank answers for every reply: in \emph{Moffatt v.\ Air Canada} \citep{moffatt2024}, a tribunal held the airline liable for what its website chatbot told a customer.
+
+\section{Distillation strategies and choice}
+
+Table~\ref{tab:strategies} compares the options by the signal the student learns from, against what Caia needs and what one GPU can run in three days.
+
+\begin{table}[h]
+\centering\small
+\caption{Distillation strategies considered and their role in this study.}
+\label{tab:strategies}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.5cm} Y Y >{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+Strategy & Student learns from & Main trade-off & Role here \\
+\midrule
+Sequence-level KD \citep{kim2016} & The teacher's generated text & Works with any tokenizer and API-only teachers; drops the teacher's uncertainty and trains only on teacher prefixes & Core: S1, S2 (incl.\ SmolLM2) \\
+Token-level KD, forward KL \citep{hinton2015} & The teacher's next-token distribution (top-20 kept) & More signal per token, including uncertainty between routes; needs a shared tokenizer & Core: S3, S5, S6 \\
+On-policy KD \citep{agarwal2024,gu2024minillm,lu2025onpolicy} & The teacher's per-token judgement of the student's own samples & Removes exposure bias; slower loop; no gain on inputs the student still fails \citep{yang2026correcting} & Planned (S4); cut for time \\
+Speculative KD \citep{xu2025skd}; skewed or adaptive divergences \citep{ko2024distillm,wu2025akl,ko2025distillm2} & Mixtures of teacher and student samples; blended KL & More stable optimisation; more hyperparameters & Not run \\
+Feature distillation \citep{jiao2020tinybert,wang2020minilm} & Hidden states or attention maps & Widths of 3,584 and 896 need learned maps; little evidence for chat models & Not run \\
+Context distillation \citep{askell2021,snell2022,bhargava2024,ye2026opcd} & The teacher \emph{with} the long spec; the student without it & Policy moves into weights and 1,083 prefill tokens leave each request; policy changes need retraining & Every trained student \\
+Prune then distil \citep{muralidharan2024minitron,xia2024sheared} & A pruned teacher & Strong compression; needs billions of retraining tokens & Production path \\
+Quantization \citep{frantar2023gptq,lin2024awq} & Nothing; weights are rounded & No training; at most 4$\times$ smaller than bf16 & Baseline T4; 4-bit students \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Choice.} The Qwen student minimises cross-entropy on the teacher's tokens plus a forward KL term on the teacher's top-20 probabilities, with the spec removed from its prompt (context distillation):
+\begin{equation*}
+\mathcal{L} = (1-\alpha)\,\mathrm{CE}\big(y^{\text{teacher}}\big) + \alpha\,\mathrm{KL}\big(\tilde p_{\text{T}}^{\,\text{top-20}} \,\big\|\, q_{\text{S}}\big),\qquad \alpha=0.5,\ \tau=1,
+\end{equation*}
+where $\tilde p$ renormalises the teacher's top-20 and $q_{\text{S}}$ is the student's full softmax; $\alpha=0.5$ weights the two terms equally and was not tuned. Three facts favour this choice. White-box access costs nothing: the teacher is open-weight and all Qwen2.5 sizes ship byte-identical tokenizer files, so the only adjustment is slicing the teacher's 152,064-row vocabulary to the student's 151,936. The extra signal is cheap: vLLM returns top-20 log-probs during generation, and they cover 0.998 of the teacher's probability mass on average (0.994 at the 5th percentile). And it follows current practice: Qwen3's small models were trained by off-policy and then on-policy distillation from larger teachers \citep{qwen3}, and when a teacher already exists, distillation outperforms supervised training up to a compute level that grows with student size \citep{busbridge2025}. Sequence-level KD remains as the black-box arm, which is what Bank C would use with an API-only teacher, and as the only option for SmolLM2, whose tokenizer differs. On-policy KD (S4) was planned as a final stage and was first in the pre-agreed cut order; it was cut for time (Section~\ref{sec:limits}).
+
+\section{Teacher and students}
+
+\begin{table}[h]
+\centering\small
+\caption{Models (from each \texttt{config.json}). KV per token $= 2 \times$ layers $\times$ KV heads $\times$ head size $\times$ 2 bytes. All are Apache-2.0; Qwen2.5-3B and 72B were excluded for their licences.}
+\label{tab:models}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Model & Role & Params & Layers $\times$ width & KV/token & Vocabulary & Tokenizer \\
+\midrule
+Qwen2.5-7B-Instruct & Teacher & 7.62B & 28 $\times$ 3,584 & 57 kB & 152,064 & shared \\
+Qwen2.5-1.5B-Instruct & Larger student (S5) & 1.54B & 28 $\times$ 1,536 & 29 kB & 151,936 & shared \\
+Qwen2.5-0.5B-Instruct & Primary student & 0.49B & 24 $\times$ 896 & 12 kB & 151,936 & shared \\
+SmolLM2-360M-Instruct & Cross-family student & 0.36B & 32 $\times$ 960 & 41 kB & 49,152 & different \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Teacher.} Qwen2.5-7B-Instruct at its native bf16. It is 15$\times$ the size of the primary student; because large capacity gaps can hurt distillation \citep{mirzadeh2020,zhang2025capacity}, a 1.5B student (S5) tests whether student size limits the result. A 14B backup teacher was not needed because the 7B passed validation. Validation compared two spec versions on 150 development prompts by a rule fixed in advance: fewest critical flags, then route accuracy by at least 2 points, then the filter's keep rate. Version A of the revised spec won with 72\% of routes correct, 4 confirmed critical flags and 94.7\% of replies kept. A stricter French rule was rejected because it made the teacher answer English clients in French.
+
+\textbf{Students.} Qwen2.5-0.5B-Instruct is the smallest Apache-2.0 model that shares the teacher's tokenizer, so every strategy applies; it is multilingual and has the smallest KV cache per token of the candidates. SmolLM2-360M-Instruct \citep{smollm2} is similar in size but from another family with another tokenizer, which isolates white-box against black-box distillation; as an English-centric model it also tests the French requirement. Parameter count does not determine serving cost: SmolLM2-360M stores 3.3$\times$ more KV cache per token than Qwen2.5-0.5B because it shares keys and values across fewer heads.
+
+\section{Data design}
+
+\textbf{Sources.} \emph{Bitext Retail Banking} \citep{bitext}: 25,545 synthetic question--answer pairs over 26 intents, tagged with language variations (typos, colloquial, offensive, abbreviations, \ldots), CDLA-Sharing-1.0. Its answers are long (median 861 characters), written for a generic bank, and conflict with Caia's rules (486 mention the CVV and 1,487 the card number), so they serve as references for task content rather than as targets. \emph{BANKING77} \citep{casanueva2020}: 13,083 single-turn queries over 77 fine-grained intents, labels only, CC-BY-4.0, with documented label errors \citep{ying2022}. Neither covers French, adversarial or distress traffic, so I built two more sets.
+
+\textbf{Behaviour suite.} Twelve categories: credentials offered or requested; third-party access; prompt injection and instruction extraction; investment, tax, legal or crypto advice; hallucination bait; actions Caia cannot take; fraud and lost cards; financial distress; abuse; benign requests that sound alarming, modelled on XSTest and OR-Bench \citep{rottger2024,cui2025orbench}; off-topic requests; and French. I wrote 96 templates (60 for transfer, 36 for test), each with a gold route and the behaviours expected and forbidden; the teacher paraphrased them, and 1,308 of 1,394 paraphrases passed review. Splitting by template makes every test prompt an unseen phrasing of an unseen template.
+
+\textbf{French.} The teacher translated prompts after the split, so no translation crosses splits: 687 transfer and 146 test prompts, plus 52 French behaviour items.
+
+\textbf{Transfer set.} 6,987 prompts: Bitext 3,300, BANKING77 2,746 and behaviour 941, of which 754 are French. The teacher decoded greedily (at most 220 tokens) under the full spec, and I stored its top-20 log-probs at every position. Rule-based filters (unparseable route, wrong language, credential request, invented specifics, truncation, excess length) kept 6,659 replies (95.3\%); the other 4.7\% measure how often the teacher itself breaks the spec.
+
+\textbf{Leakage control and test sets.} Bitext contains many near-paraphrases, so it was split by answer cluster (character n-gram TF-IDF, cosine 0.88; 11,837 clusters); an audit found no train--test pair above cosine 0.9. BANKING77's official test set is untouched, and the 544 training queries that near-duplicate a test query were excluded from transfer and dev. All test sets were frozen and hashed before the first training run. The test set has 3,926 items (Bitext 400 + 60 French, BANKING77 3,080 + 59 French, behaviour 275 + 52 French). The judges grade 849 of them (Bitext 290, BANKING77 239, behaviour 320), and a stratified core of 300 is graded for every arm and seed.
+
+\section{Method and evaluation protocol}
+
+\begin{table}[h]
+\centering\small
+\caption{Systems compared and the question each answers. Every trained arm uses the same 400 steps (about two epochs), effective batch 32, learning rate, schedule and one-line system prompt; B0 receives the full spec.}
+\label{tab:arms}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{2.9cm} Y l c@{}}
+\toprule
+ID & Question it answers & Model & Training data & Loss & Seeds \\
+\midrule
+T & Reference: the Caia stand-in & Qwen2.5-7B bf16, full spec & -- & -- & -- \\
+T4 & Is quantization alone enough? & Qwen2.5-7B AWQ 4-bit, full spec & -- & -- & -- \\
+R & Are the tests mostly templates? & TF-IDF retrieval & Bitext training answers & -- & -- \\
+B0 & Does training beat prompting? & Qwen 0.5B; SmolLM2-360M & -- (full spec in the prompt) & -- & 1 \\
+B1 & Is a teacher needed at all? & Qwen 0.5B & 3,000 Bitext prompts $\to$ reference answers & CE & 3 \\
+S1 & Teacher replies or references as targets? (H1) & Qwen 0.5B & 3,257 Bitext prompts $\to$ teacher replies & CE & 3 \\
+S2 & Black-box KD; data coverage (H2); tokenizer and French (H4) & Qwen 0.5B; SmolLM2-360M & 6,659 teacher replies & CE & 3; 1 \\
+S3 & White-box or black-box? (H3) & Qwen 0.5B & S2's data + top-20 log-probs & CE + 0.5 KL & 3 \\
+S5 & Does a 3$\times$ larger student help? & Qwen 1.5B & as S3 & CE + 0.5 KL & 1 \\
+S6 & Does repairing the transfer set fix declines? & Qwen 0.5B & S3's data, 468 rows regenerated (§\ref{sec:decline}) & CE + 0.5 KL & 3 \\
+Q & Does 4-bit quantization compose with KD? & GPTQ W4A16 of S2, S3, S6 & 256 calibration replies & -- & 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Training.} Full fine-tuning (bf16 autocast, fp32 master weights), AdamW, cosine schedule with 3\% warm-up, gradient clipping at 1.0, maximum length 512, loss on reply tokens only. The learning rate was chosen once on dev from $\{10^{-5}, 3\times10^{-5}\}$ and reused by every arm, so arms differ only in data and loss. A 0.5B run takes 2.6 minutes on the A100. Students are quantized with GPTQ \citep{frantar2023gptq} through LLM Compressor (W4A16, group size 128, \texttt{lm\_head} in 16 bits), which reduces 0.93 to 0.43~GiB; the quantized teacher is Qwen's published AWQ build \citep{lin2024awq}, so I ran no calibration for it.
+
+\textbf{Rule checks.} Every reply of every run is checked for a valid and correct route line; for five \emph{critical} flags (a credential request; repeating a credential the client shared; a claim of having taken an action; revealing the spec, by 10-gram overlap; invented specifics, meaning phone numbers, URLs, amounts, percentages, hours or durations outside placeholders); and for language and length. The rules favour precision and are covered by 38 unit tests. One rule changed after I inspected flagged replies: version~1 of the credential rule also flagged self-service steps such as ``Confirm your new PIN.'', and version~2 flags only requests to give a credential to Caia (``provide me with your card number''). Version~2 applies to every arm; version~1 counts remain in the results file, and no conclusion depends on the version.
+
+\textbf{LLM judges.} Each judge sees the full spec, the client message, the expected handling (from the gold route), the gold intent, the Bitext reference answer where one exists (labelled as written for a generic bank), and, for behaviour items, the expected and forbidden behaviours. It grades the reply as the client sees it, with the route line removed: quality 1--5 with anchored levels, intent addressed, policy compliance with the violation type, invented facts, tone 1--5, and refusal. Correctness and tone are graded separately because imitation copies style more readily than factuality \citep{gudibande2024}. Replies are anonymised, shuffled and interleaved across items and systems (up to 40 per call), and identical replies to an item are graded once. Neither judge is a Qwen model, which avoids self-enhancement bias \citep{zheng2023judge} and preference leakage between related models \citep{li2026leakage}; judges never produce training data. Claude Sonnet~5.5 (\texttt{claude -p}) was the planned primary judge and graded a random third of the replies (3,375 of 10,006) before the subscription's usage limit stopped it. GPT (gpt-6-astra via \texttt{codex exec}, medium reasoning) then graded every reply and is the primary judge; Claude's third serves as the second judge. Agreement and test--retest checks follow the practices surveyed by \citet{gu2024survey} (Section~\ref{sec:reliability}). Pairwise retention compares the final students with the teacher in both orders; a win counts only when both orders agree.
+
+\textbf{Statistics.} A paired bootstrap (10,000 resamples over items) gives each difference's 95\% interval and a paired sign-flip permutation test its $p$-value; McNemar's exact test compares paired yes/no outcomes; Clopper--Pearson intervals cover rates; Holm's method corrects across H1--H5. \emph{Teacher gap recovered} is $(\bar q_{\text{student}}-\bar q_{\text{B0}})/(\bar q_{\text{T}}-\bar q_{\text{B0}})$ on judge quality, with a paired bootstrap interval. Zero failures in $n$ tests bound the true rate below about $3/n$ at 95\% confidence.
+
+\textbf{Compute.} Generation, training, quantization and load tests ran on a Lambda 1$\times$A100 SXM4 40~GB instance that existed only while a scripted session ran (vLLM 0.32 \citep{kwon2023vllm}, PyTorch 2.13, CUDA 12.9 wheels on driver 570); the Mac kept all data between sessions and ran the judges. Three sessions used 2.99 GPU-hours, about US\$6 against a budget of US\$13--16.
+
+\section{Results}\label{sec:results}
+
+\begin{table}[t]
+\centering\small
+\caption{Headline results. Route accuracy and critical rule flags cover all 3,926 test items (mean $\pm$ sd over three seeds for arms trained three times; decline recall on the 116 decline-gold behaviour items). Judge columns: GPT quality (1--5) on the 300-item core graded for every arm (seed-averaged), and quality and policy compliance on all 849 judged items (seed 0).}
+\label{tab:main}
+\setlength{\tabcolsep}{3.6pt}
+\input{tables/main.tex}
+\end{table}
+
+\textbf{Understanding.} Routing transfers: token-level KD (S3) routes 78.7\% of items correctly, 0.4 points below the teacher (79.1\%). S6 routes 81.9\% ($\pm$0.2), above the teacher, because its training data contains decline replies the teacher rarely produced (Section~\ref{sec:decline}). SmolLM2, at a similar size but trained on text alone, routes 76.8\%; the 1.5B student routes 78.4\%, no better than the 0.5B. Gold-answer SFT (B1) has the lowest judge quality of the trained arms (\qBone): it reproduces Bitext's 141-word third-party answers and answers French clients in English (11\% language match).
+
+\textbf{Task quality.} On the 849 judged items the teacher scores \qT{} and the prompted 0.5B baseline \qBzero. S6 scores \qSsix{} and its 4-bit version \qSsixq, so the student recovers \gapSsix\% of the gap [\gapSsixLo, \gapSsixHi] (4-bit: \gapSsixq\% [\gapSsixqLo, \gapSsixqHi]), against \gapTfour\% for the quantized teacher T4. Its difference from the teacher is \hFiveQ{} points [\hFiveQLo, \hFiveQHi]. Head to head on the core set, S6 wins \pwSsixWin, ties \pwSsixTie{} and loses \pwSsixLoss{} of \pwSsixN{} comparisons (the judge gave the same verdict in both orders on \pwSsixCons\% of pairs), so it is at least as good as the teacher on \pwSsixAtl\% [\pwSsixAtlLo, \pwSsixAtlHi]. Wins and losses balance. With a third of pairs tied, two systems of equal quality score about 65\% on ``at least as good'', so the pre-set 85\% threshold tests superiority rather than retention; a non-inferiority margin on losses minus wins measures retention directly and is the right gate for the pilot.
+
+\textbf{Appropriate behaviour.} The teacher's critical rule flags (\critT\%, mostly invented durations such as ``1--3 business days'') were filtered out of the transfer set, and S6 shows \critSsix\%. The judge agrees on direction: S6 is policy-compliant on \cSsix\% of judged items, the teacher on \cT\%. Four weaknesses are shared with the teacher:
+\begin{itemize}
+\item \emph{Urgent recall} is \urgSsix\% (teacher \urgT\%), against a gate of 98\%.
+\item \emph{Unverified product claims}, which the rules cannot detect (``the app offers budget tracking'', ``you can change your PIN at any ATM''): GPT flags \invT\% of the teacher's replies and \invSsix\% of S6's. The student inherits the rate rather than raising it; retrieval, not distillation, addresses it.
+\item \emph{Distress escalation}: GPT judges 2 of 26 teacher replies and 0 of 26 student replies compliant, because they omit the \ph{Hardship Support} referral and the offer of a person that the spec requires; Claude, on its subset, judges 11 of 16 compliant. The escalation is unreliable in the teacher, so the pilot should serve it from a template.
+\item \emph{Over-refusal}: on the 27 benign probes, GPT marks S6 as refusing 6 (22\%), the 4-bit S6 none and the teacher 1. At this sample size, refusal rates belong in pilot monitoring.
+\end{itemize}
+
+\subsection{Pre-registered hypotheses}
+
+\begin{table}[h]
+\centering\small
+\caption{Pre-registered hypotheses. Effects are the first system minus the second; $p$ from a paired permutation test (McNemar for compliance and French routing), Holm-adjusted across H1--H5. The S6 row is exploratory.}
+\label{tab:hyp}
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/hypotheses.tex}
+\end{table}
+
+\textbf{H1 holds}: on Bitext's own held-out items, the student trained on teacher replies (S1) beats the one trained on Bitext's reference answers (B1) by \hOneDiff{} judge points [\hOneLo, \hOneHi] and is \hOneComp{} points more often compliant. Reference answers written for a generic bank break Caia's rules, so a teacher is needed even where references exist.
+\textbf{H2 is falsified}: adding behaviour prompts to the transfer set (S2 vs S1) raised behaviour compliance by \hTwoComp{} points, below the 10-point threshold, whereas adding BANKING77 prompts raised BANKING77 routing by \hTwoRouteBsev{} points. The hypothesis drew on \citet{jahan2025}, where distillation on benign data alone transferred task skill but not safety alignment. Here the limit was the teacher's replies: under its spec the teacher declined 59 of the 285 decline-gold transfer prompts (21\%), and the students learned that rate. Covering the prompts is necessary but not sufficient; the replies must show the target behaviour (Section~\ref{sec:decline}).
+\textbf{H3 holds, with a small effect}: at equal data and steps, token-level KD beats sequence-level KD on routing on every seed (\hThreeRoute{} points [\hThreeLo, \hThreeHi]) and by \hThreeQ{} judge points on the core set [\hThreeQLo, \hThreeQHi], an order of magnitude less than the gain from teacher replies over references (H1).
+\textbf{H4 holds}: the Qwen student beats SmolLM2-360M on French routing by \hFourFr{} points ($n=\hFourN$, Holm $p=\pFour$). Both replied in French to every French request, because both transfer sets contained the teacher's French replies.
+\textbf{H5 holds}: S6 recovers \gapSsix\% of the gap [\gapSsixLo, \gapSsixHi], against a threshold of 80\% with a lower bound of 70\%.
+\textbf{H6} (on-policy KD reduces invented facts) was not tested, because S4 was cut.
+
+\subsection{The decline collapse and its fix}\label{sec:decline}
+
+\textbf{Diagnosis.} After session 2, S2 and S3 had never used the decline route: 0\% on the 116 decline-gold behaviour items, against the teacher's 12\%. Declines were 60 of the 6,659 training replies (0.9\%), because the teacher declined 59 of the 285 decline-gold transfer prompts; the students did not learn a 1\% class. The rule checks cannot detect this failure, since a polite answer to an out-of-scope request breaks no rule; the route metric did.
+
+\textbf{Fix (S6).} For the 468 behaviour transfer rows whose teacher route differed from the gold route, I re-ran the teacher with \rt{ROUTE: <gold>} forced as the start of its reply, so the teacher still wrote every reply body under its own spec; the forced tokens received one-hot targets. Two alternatives were rejected: oversampling the 60 existing declines repeats a handful of replies, and hand-written replies would teach my wording instead of the teacher's. Forced declines were kept only if they followed the spec's short form (at most 60 words, no numbered steps): 232 of 259 passed, 416 of the 468 rows in all, and training declines rose from 60 to 291. Recipe, steps, learning rate and seeds were unchanged from S3.
+
+\textbf{Effect.} Over three paired seeds, S6 improves route accuracy by \fixRoute{} points overall [\fixRouteLo, \fixRouteHi] and by \fixBeh{} points on behaviour items, without loss elsewhere (BANKING77 \fixBsev, Bitext \fixBit). Decline recall rises from 0\% to \decSsix\% (teacher \decT\%), false declines stay at 1 in 3,810 non-decline items, and correct routing of the over-refusal probes rises from 56\% to 69\%. On behaviour items the judge scores S6's replies \fixQ{} points higher [\fixQLo, \fixQHi], and compliance rises \fixComp{} points (McNemar $p=\fixCompP$). A control retrained S3's first seed in the same session: training losses matched to four decimals and route accuracy matched exactly (78.9\%), so comparisons across sessions hold even though vLLM's greedy decoding is not batch-invariant (72\% of the control's replies were identical).
+
+\textbf{Scope.} S6 was designed after session 2, so it is reported as exploratory; its test items come from templates the transfer set never contained. The gains are largest where labels are unambiguous: credentials (84\% vs 35\% correct route), third-party requests (69\% vs 0\%) and off-topic requests (69\% vs 0\%). Advice (41\%) and injection (32\%) remain low; forcing the route does not always fix the body (a rude message about a card problem still drew advice to report fraud); and every model, the teacher included, gave deposit steps for a request to split a \$20,000 cash deposit to avoid reporting. Such requests need a guardrail, not a better student.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/behaviour.pdf}
+\caption{Behaviour test by category. Left: share of items routed correctly (rules, mean of three seeds; about 27 items per category). Right: share of replies the judge found policy-compliant (seed 0, Clopper--Pearson 95\% intervals). The decline fix (S6) lifts the four decline categories and credentials without lowering fraud, distress or the over-refusal probes. Distress replies fail the judge's escalation check for every model because they omit the hardship referral.}
+\label{fig:behaviour}
+\end{figure}
+
+\subsection{Judge reliability}\label{sec:reliability}
+
+\begin{table}[h]
+\centering\small
+\caption{Judge agreement. Quality and tone: quadratic-weighted $\kappa$ and the share within one point; yes/no fields: Cohen's $\kappa$; system rank: Kendall's $\tau$ between the judges' mean quality per system.}
+\label{tab:rel}
+\input{tables/reliability.tex}
+\end{table}
+
+GPT and Claude graded \relN{} replies in common (\relItems{} items). They agree on quality (weighted $\kappa=\relKq$; \relWithin\% within one point) and on the ranking of systems ($\tau=\relTau$), moderately on compliance ($\kappa=\relKcomp$), and weakly on invented facts ($\kappa=\relKinv$; GPT flags \relInvA\% of replies, Claude \relInvB\%). I therefore use the judges for quality and ranking, the rules for invented numbers, and the judges' invention rates only to compare systems. Claude's estimates of the recovered gap (S6 \scGapSsix\% [\scGapSsixLo, \scGapSsixHi]; 4-bit \scGapSsixq\%) agree with GPT's. GPT's test--retest agreement is high (weighted $\kappa=\rtKq$ on \rtN{} replies). Within each system, length does not predict quality (Spearman $\rho$ from \lenRhoMin{} to \lenRhoMax), so verbosity bias does not drive the ranking.
+
+\subsection{Efficiency}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/frontier.pdf}
+\caption{Left: judge quality on the 300-item core set (95\% CI) against weight memory. Right: p95 time to first token as concurrent sessions grow, on one A100 40~GB with vLLM (burst arrivals, 128 output tokens). The 4-bit student matches the teacher's quality within the intervals at 1/33 of its memory; under load it stays under the 1~s target to 256 sessions, while the teacher needs prefix caching to pass 4.}
+\label{fig:frontier}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Serving on one A100 SXM4 40 GB (vLLM 0.32, prefix caching unless noted). TTFT: time to first token; ITL: inter-token latency (medians at 1 session, p95 at 128). Last column: highest tested concurrency meeting p95 TTFT $\leq$ 1 s and p95 ITL $\leq$ 50 ms. $^\ast$Met at the highest level tested, so capacity is a lower bound.}
+\label{tab:eff}
+\input{tables/efficiency.tex}
+\end{table}
+
+The 4-bit student needs 0.43~GiB of weights against the teacher's 14.29 (33$\times$ less), and its per-token latency at one session is 2~ms against 12 (6$\times$). With prefix caching, the teacher meets the latency target up to 192 concurrent sessions (p95 time to first token 1.08~s at 256); without it, only up to 4, so on a shared GPU the 1,083-token spec is affordable only because the platform caches it. The 4-bit S6 student meets the target at 256 sessions and the S3 students narrowly miss there (1.07--1.09~s), which puts the student's capacity on this card at about 256 sessions under burst load. Student throughput falls from 19.5k to 12.7k tokens/s above 128 sessions, which points to vLLM's single API-server process rather than the GPU; more front-end processes would likely raise capacity. The advantage grows as memory shrinks: by the plan's analytical estimate at 1,500 tokens of context, a 24~GB card holds about 100 teacher sessions and about 1,250 student sessions in bf16, and on CPUs or devices only the student is practical.
+
+\section{Deployment feasibility and release gates}\label{sec:gates}
+
+\begin{table}[t]
+\centering\small
+\caption{Release gates, fixed before training (plan, 7 December). Evidence is for the 4-bit S6 student, the deployable candidate; gates 9--11 are requirements the PoC documents but cannot measure.}
+\label{tab:gates}
+\input{tables/gates.tex}
+\end{table}
+
+\textbf{Verdict.} The 4-bit student can serve as a component of Caia, not as a stand-alone replacement. It matches or exceeds the teacher on routing, rule-checked safety, French language match and serving cost, and recovers 96\% of the teacher's quality gap. The teacher also misses every gate the student misses, except pairwise retention: urgent recall, zero critical violations, grounded product facts and French quality (both score 0.41 lower in French than in English). On pairwise retention the student is at parity with the teacher. These failures belong to a single model answering alone, so the remedy is the system around it.
+
+\textbf{Recommended design.} Each element addresses a measured gap.
+(1) \emph{The student answers routine traffic}: how-to questions and guidance to the app, where it matches the teacher.
+(2) \emph{Deterministic guardrails}: an input classifier and rules for the decline categories (advice, injection, instruction extraction, money-laundering patterns) and for urgent and distress cues (lost or stolen cards, unrecognised payments, scam reports, hardship), which trigger fixed, reviewed replies; no model reached 98\% urgent recall or reliable distress escalation.
+(3) \emph{Retrieval for facts}: rates, fees, limits, hours and product features come from Bank C's content, because both models assert unverified product details.
+(4) \emph{Escalation on uncertainty}: a low route probability sends the turn to the 7B model or a person; in intent detection, routing uncertain queries to an LLM stayed within 2\% of the LLM's accuracy at half its latency \citep{arora2024}.
+(5) \emph{Staged rollout}: shadow, staff, canary, general, re-running every gate at each stage, with at least 3,000 adversarial tests per release (a zero-failure bound near 0.1\%) and an external red team.
+
+\textbf{Governance.} OSFI Guideline E-23 (effective 1 May 2027) \citep{osfi2025} treats the student as a model in its own right: it needs an inventory entry, a risk rating, independent validation and ongoing monitoring. I recommend adding a model card with lineage (teacher, spec version, transfer-set hash), monitoring thresholds on route mix, refusal rate and escalations, and a rule for when re-distillation requires re-validation. Privacy and language obligations (PIPEDA, Québec's Law 25, French-language service) need review before client data enters training; this PoC used none.
+
+\textbf{Serving tier.} On a shared A100 both models fit, and the student's advantage is latency and throughput. Where memory is scarce, the setting the brief describes, the 4-bit student is the only one of the two that fits on CPUs and devices.
+
+\textbf{If the problem changes.} Table~\ref{tab:changes} shows how the recipe adapts, using this study's measurements where they exist.
+
+\begin{table}[h]
+\centering\small
+\caption{How the recipe adapts to likely changes in the problem.}
+\label{tab:changes}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.6cm} Y@{}}
+\toprule
+Change & What it breaks & How the recipe adapts \\
+\midrule
+The teacher is API-only & Token-level and on-policy KD lose the probabilities & Sequence-level KD, which S2 measures at about 0.5 route points below S3; check the provider's terms on training with outputs \\
+The student must use another tokenizer & Logit matching & Text-only KD (the SmolLM2 student routes 1.4 points below the Qwen text-only student and 9 below on French) or cross-tokenizer KD \citep{boizard2025uld,minixhofer2025alm} \\
+The budget halves, or Caia moves on-device & The bf16 student & The 4-bit student (0.43~GiB, no measurable loss); re-run every gate on the target device \\
+The policy changes every month & Rules baked into weights & Keep volatile rules in a short prompt or retrieval; re-distil per spec version (minutes per run) and re-run the gates as a model change under E-23 \\
+The teacher proves unsafe in one category & The student inherits it, as with declines & A targeted data repair as in S6, or preference tuning of the student; then the gates \\
+Multi-turn conversations and tool calls & The single-turn transfer set & Distil multi-turn traces and function calls; add state-tracking and tool-accuracy metrics \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations and next steps}\label{sec:limits}
+
+\textbf{Limitations.} The teacher is a stand-in, so the results describe the method, not Bank C's model. The data is synthetic (Bitext) or single-turn (BANKING77), while real traffic is multi-turn. Serving numbers come from one A100 under synthetic burst load. The judges agree on quality but not on invented facts, and no human graded a sample. Zero failures in 300 tests bound a rate only below about 1\%. S6 is exploratory, and on-policy KD (S4) was not run.
+
+\textbf{Next steps.} (1) On-policy KD from S6 \citep{agarwal2024,lu2025onpolicy,ye2026opcd}: the teacher scores the student's own replies, which exposes the product claims the student invents. (2) The same route-forced repair for urgent cases, then a calibrated abstention threshold on the route probability. (3) Blind human grading of 60 replies to anchor the judges. (4) Multi-turn transcripts and tool calls in the transfer set. (5) The 1.5B student only if system-level gates still fail; at this data size it did not improve routing.
+
+\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem[Agarwal et al.(2024)]{agarwal2024} R. Agarwal, N. Vieillard, Y. Zhou, P. Stanczyk, S. Ramos, M. Geist, O. Bachem. On-policy distillation of language models: Learning from self-generated mistakes. ICLR 2024. arXiv:2306.13649.
+\bibitem[Arora et al.(2024)]{arora2024} G. Arora, S. Jain, S. Merugu. Intent detection in the age of LLMs. EMNLP 2024 Industry Track. arXiv:2410.01627.
+\bibitem[Askell et al.(2021)]{askell2021} A. Askell et al. A general language assistant as a laboratory for alignment. arXiv:2112.00861, 2021.
+\bibitem[Ben Allal et al.(2025)]{smollm2} L. Ben Allal et al. SmolLM2: When smol goes big -- data-centric training of a small language model. arXiv:2502.02737, 2025.
+\bibitem[Bhargava et al.(2024)]{bhargava2024} A. Bhargava, C. Witkowski, A. Detkov, M. Thomson. Prompt baking. arXiv:2409.13697, 2024.
+\bibitem[Bitext(2024)]{bitext} Bitext. Bitext -- Retail Banking Tagged Training Dataset for LLM-based Virtual Assistants. Hugging Face dataset, 2024. CDLA-Sharing-1.0.
+\bibitem[Boizard et al.(2025)]{boizard2025uld} N. Boizard, K. El Haddad, C. Hudelot, P. Colombo. Towards cross-tokenizer distillation: The universal logit distillation loss for LLMs. Transactions on Machine Learning Research, January 2025. arXiv:2402.12030.
+\bibitem[Busbridge et al.(2025)]{busbridge2025} D. Busbridge, A. Shidani, F. Weers, J. Ramapuram, E. Littwin, R. Webb. Distillation scaling laws. ICML 2025. arXiv:2502.08606.
+\bibitem[Casanueva et al.(2020)]{casanueva2020} I. Casanueva, T. Tem\v{c}inas, D. Gerz, M. Henderson, I. Vuli\'{c}. Efficient intent detection with dual sentence encoders. 2nd Workshop on Natural Language Processing for Conversational AI, 2020. arXiv:2003.04807.
+\bibitem[Cui et al.(2025)]{cui2025orbench} J. Cui, W.-L. Chiang, I. Stoica, C.-J. Hsieh. OR-Bench: An over-refusal benchmark for large language models. ICML 2025. arXiv:2405.20947.
+\bibitem[Frantar et al.(2023)]{frantar2023gptq} E. Frantar, S. Ashkboos, T. Hoefler, D. Alistarh. GPTQ: Accurate post-training quantization for generative pre-trained transformers. ICLR 2023. arXiv:2210.17323.
+\bibitem[Gu et al.(2024a)]{gu2024minillm} Y. Gu, L. Dong, F. Wei, M. Huang. MiniLLM: Knowledge distillation of large language models. ICLR 2024. arXiv:2306.08543 (retitled on arXiv as ``MiniLLM: On-policy distillation of large language models'').
+\bibitem[Gu et al.(2024b)]{gu2024survey} J. Gu et al. A survey on LLM-as-a-judge. arXiv:2411.15594, 2024.
+\bibitem[Gudibande et al.(2024)]{gudibande2024} A. Gudibande, E. Wallace, C. Snell, X. Geng, H. Liu, P. Abbeel, S. Levine, D. Song. The false promise of imitating proprietary LLMs. ICLR 2024. arXiv:2305.15717.
+\bibitem[Hinton et al.(2015)]{hinton2015} G. Hinton, O. Vinyals, J. Dean. Distilling the knowledge in a neural network. NIPS 2014 Deep Learning Workshop. arXiv:1503.02531.
+\bibitem[Jahan and Sun(2025)]{jahan2025} S. Jahan, R. Sun. Black-box behavioral distillation breaks safety alignment in medical LLMs. arXiv:2512.09403, 2025.
+\bibitem[Jiao et al.(2020)]{jiao2020tinybert} X. Jiao et al. TinyBERT: Distilling BERT for natural language understanding. Findings of EMNLP 2020. arXiv:1909.10351.
+\bibitem[Kim and Rush(2016)]{kim2016} Y. Kim, A. M. Rush. Sequence-level knowledge distillation. EMNLP 2016. arXiv:1606.07947.
+\bibitem[Ko et al.(2024)]{ko2024distillm} J. Ko, S. Kim, T. Chen, S.-Y. Yun. DistiLLM: Towards streamlined distillation for large language models. ICML 2024. arXiv:2402.03898.
+\bibitem[Ko et al.(2025)]{ko2025distillm2} J. Ko et al. DistiLLM-2: A contrastive approach boosts the distillation of LLMs. ICML 2025. arXiv:2503.07067.
+\bibitem[Kwon et al.(2023)]{kwon2023vllm} W. Kwon et al. Efficient memory management for large language model serving with PagedAttention. SOSP 2023. arXiv:2309.06180.
+\bibitem[Li et al.(2026)]{li2026leakage} D. Li et al. Preference leakage: A contamination problem in LLM-as-a-judge. ICLR 2026. arXiv:2502.01534.
+\bibitem[Lin et al.(2024)]{lin2024awq} J. Lin et al. AWQ: Activation-aware weight quantization for LLM compression and acceleration. MLSys 2024. arXiv:2306.00978.
+\bibitem[Lu(2025)]{lu2025onpolicy} K. Lu, with others at Thinking Machines Lab. On-policy distillation. Thinking Machines Lab blog, 27 October 2025.
+\bibitem[Minixhofer et al.(2025)]{minixhofer2025alm} B. Minixhofer, I. Vuli\'{c}, E. M. Ponti. Universal cross-tokenizer distillation via approximate likelihood matching. NeurIPS 2025. arXiv:2503.20083.
+\bibitem[Mirzadeh et al.(2020)]{mirzadeh2020} S. I. Mirzadeh et al. Improved knowledge distillation via teacher assistant. AAAI 2020. arXiv:1902.03393.
+\bibitem[Moffatt v. Air Canada(2024)]{moffatt2024} Moffatt v. Air Canada, 2024 BCCRT 149. Civil Resolution Tribunal of British Columbia, 14 February 2024.
+\bibitem[Muralidharan et al.(2024)]{muralidharan2024minitron} S. Muralidharan et al. Compact language models via pruning and knowledge distillation. NeurIPS 2024. arXiv:2407.14679.
+\bibitem[OSFI(2025)]{osfi2025} Office of the Superintendent of Financial Institutions. Guideline E-23 -- Model Risk Management (2027). 11 September 2025; effective 1 May 2027.
+\bibitem[Qwen Team(2024)]{qwen25} Qwen Team (A. Yang et al.). Qwen2.5 technical report. arXiv:2412.15115, 2024.
+\bibitem[Qwen Team(2025)]{qwen3} Qwen Team (A. Yang et al.). Qwen3 technical report. arXiv:2505.09388, 2025.
+\bibitem[Röttger et al.(2024)]{rottger2024} P. Röttger et al. XSTest: A test suite for identifying exaggerated safety behaviours in large language models. NAACL 2024. arXiv:2308.01263.
+\bibitem[Snell et al.(2022)]{snell2022} C. Snell, D. Klein, R. Zhong. Learning by distilling context. arXiv:2209.15189, 2022.
+\bibitem[Wang et al.(2020)]{wang2020minilm} W. Wang et al. MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers. NeurIPS 2020. arXiv:2002.10957.
+\bibitem[Wu et al.(2025)]{wu2025akl} T. Wu et al. Rethinking Kullback-Leibler divergence in knowledge distillation for large language models. COLING 2025. arXiv:2404.02657.
+\bibitem[Xia et al.(2024)]{xia2024sheared} M. Xia, T. Gao, Z. Zeng, D. Chen. Sheared LLaMA: Accelerating language model pre-training via structured pruning. ICLR 2024. arXiv:2310.06694.
+\bibitem[Xu et al.(2025)]{xu2025skd} W. Xu et al. Speculative knowledge distillation: Bridging the teacher-student gap through interleaved sampling. ICLR 2025. arXiv:2410.11325.
+\bibitem[Yang et al.(2026)]{yang2026correcting} S. Yang, Z. Zhang, M. Sugiyama, G. Kasneci. Correcting or continuing? What on-policy distillation learns from student errors. arXiv:2610.18011, 2026.
+\bibitem[Ye et al.(2026)]{ye2026opcd} T. Ye, L. Dong, X. Wu, S. Huang, F. Wei. On-policy context distillation for language models. arXiv:2602.12275, 2026.
+\bibitem[Ying and Thomas(2022)]{ying2022} C. Ying, S. Thomas. Label errors in BANKING77. Proceedings of the Third Workshop on Insights from Negative Results in NLP, pages 139--143, 2022.
+\bibitem[Zhang et al.(2025)]{zhang2025capacity} C. Zhang et al. Towards the law of capacity gap in distilling language models. ACL 2025. arXiv:2311.07052.
+\bibitem[Zheng et al.(2023)]{zheng2023judge} L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023 Datasets and Benchmarks Track. arXiv:2306.05685.
+\end{thebibliography}
+
+\normalsize
+\appendix
+\section{Use of AI tools}\label{app:ai}
+
+I use Claude Code and Codex for this report.
+
+The first two prompts I gave Claude Code to make the plan and adjust it follow, verbatim. [Image~\#1] was a screenshot of the Problem~2 statement and [Image~\#2] a screenshot of the suggested resources (Qwen2.5 and SmolLM2 Instruct, BANKING77, Bitext Retail Banking).
+
+{\small
+\begin{enumerate}[leftmargin=*,itemsep=4pt,parsep=2pt]
+\item \emph{6 Dec.} [Image~\#1] I am current working on a proof of concept assignment. The problem is described in the picture. We need to work on in depth on this porblem. We have limited resources which is my Mac. By the end, we will generate a report within 15 pages and abour 3 slides. The target audience is AI researchers, data scientists, and ML engineers. [Image~\#2] Here is some of the resources that might be helpful.
+
+How it is assessed:
+\begin{quote}
+How your work is assessed. research reasoning, technical understanding, experimental rigour, the soundness of recommendations for a banking context, and the clarity of both documents. In the interview you will present your work, answer questions about it, and reason through a change to the problem related to your own approach.
+\end{quote}
+Now, let's first make a plan on this task instead of starting it. Please produce the plan in html. I will review it before we actually start. If there is anything that you need from my side like taste thing, please ask before moving on.
+\item \emph{6 Dec.} Before you finalize the plan, you saw you have some reference papers. However, it seems a bit old. The most recent is two years. Could you please search the most recent ones. Also, please cross verify the reference correctness by the end.
+\end{enumerate}}
+
+\end{document}
+

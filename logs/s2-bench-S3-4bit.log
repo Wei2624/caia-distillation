@@ -1,0 +1,7 @@
+  S3-4bit c=1: ttft p95 0.014s, itl p95 2.1ms, 453.1 tok/s, errors 0
+  S3-4bit c=4: ttft p95 0.024s, itl p95 2.2ms, 1665.1 tok/s, errors 0
+  S3-4bit c=16: ttft p95 0.041s, itl p95 2.4ms, 5928.5 tok/s, errors 0
+  S3-4bit c=64: ttft p95 0.112s, itl p95 3.8ms, 14303.2 tok/s, errors 0
+  S3-4bit c=128: ttft p95 0.241s, itl p95 5.1ms, 20028.8 tok/s, errors 0
+  S3-4bit c=256: ttft p95 1.067s, itl p95 16.7ms, 12891.3 tok/s, errors 0
+bench: S3-4bit: sessions per GPU at the target = 128 (server start 78.0 s)

@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 2539.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2567.22it/s]
+/home/ubuntu/caia/src/caia/train.py:251: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  acc[key] += float(out.get(key, 0.0)) / accum
+{"step": 1, "loss": 2.4432, "ce": 2.4432, "kl": 0.0, "lr": 2.25e-05, "s": 0.9}
+{"step": 3, "loss": 2.3317, "ce": 2.3317, "kl": 0.0, "lr": 0.0, "s": 1.4}
+{"student": "HuggingFaceTB/SmolLM2-360M-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 1.0, "steps": 3, "examples": 48, "dropped": 0, "train_seconds": 1.4, "loss_first": 2.4432, "loss_last": 2.3317, "finite": true, "peak_mem_gb": 9.44, "dev_before": {}, "kd_top1_matches_reply": null}

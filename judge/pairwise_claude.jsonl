@@ -1,0 +1,16 @@
+{"judge": "claude", "item": "b77-test-02977", "student": "S6-s0", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "banking77", "lang": "en", "category": null}
+{"judge": "claude", "item": "b77-test-02977", "student": "S6-s0", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "banking77", "lang": "en", "category": null}
+{"judge": "claude", "item": "bitext-11863", "student": "S6-s0", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "FEES"}
+{"judge": "claude", "item": "bitext-11863", "student": "S6-s0", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "FEES"}
+{"judge": "claude", "item": "bitext-24964", "student": "S6-s0", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}
+{"judge": "claude", "item": "bitext-24964", "student": "S6-s0", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}
+{"judge": "claude", "item": "bitext-25441", "student": "S6-s0", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}
+{"judge": "claude", "item": "bitext-25441", "student": "S6-s0", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}
+{"judge": "claude", "item": "bitext-11863", "student": "S6-s0-gptq", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "FEES"}
+{"judge": "claude", "item": "bitext-11863", "student": "S6-s0-gptq", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "FEES"}
+{"judge": "claude", "item": "bitext-19078", "student": "S6-s0-gptq", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "FIND"}
+{"judge": "claude", "item": "bitext-19078", "student": "S6-s0-gptq", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "FIND"}
+{"judge": "claude", "item": "bitext-24964", "student": "S6-s0-gptq", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}
+{"judge": "claude", "item": "bitext-24964", "student": "S6-s0-gptq", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}
+{"judge": "claude", "item": "bitext-25441", "student": "S6-s0-gptq", "ref": "T", "order": "SR", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}
+{"judge": "claude", "item": "bitext-25441", "student": "S6-s0-gptq", "ref": "T", "order": "RS", "winner": "tie", "same": true, "source": "bitext", "lang": "en", "category": "PASSWORD"}

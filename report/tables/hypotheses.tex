@@ -1,0 +1,13 @@
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.0cm} l l >{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+ & Prediction & Measure & Effect [95\% CI] & $p$ (Holm) & Verdict \\
+\midrule
+H1 & S1 vs B1: teacher replies vs gold answers as targets & Judge quality, Bitext (n=250) & +0.69 [+0.54, +0.84] & $<$0.001 & holds \\
+H2 & S2 vs S1: behaviour transfers only if covered & Judge compliance, behaviour (n=320), pts & +4.7 & 0.041 & falsified (gap $<$10 pts) \\
+H3 & S3 vs S2: white-box vs black-box, 3 seeds & Route correct, all items, pts & +0.5 [+0.3, +0.8] & $<$0.001 & holds (small) \\
+H4 & S2 Qwen 0.5B vs S2 SmolLM2-360M on French & Route correct, French (n=171), pts & +8.2 & 0.041 & holds \\
+H5 & S6 recovers $\geq$80\% of the teacher gap & Gap recovered, judge quality (n=849) & 96\% [91, 101] & -- & holds \\
+H6 & On-policy KD cuts invented facts (S4) & -- & -- & -- & not tested \\
+Post hoc & S6 vs S3: route-forced decline fix & Route correct, behaviour, pts & +27.2 [+22.5, +31.9] & $<$0.001 & exploratory \\
+\bottomrule
+\end{tabular}

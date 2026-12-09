@@ -1,0 +1,22 @@
+{
+  "engine_start_s": 62.6,
+  "paraphrase_s": 9.8,
+  "paraphrase_out_tokens": 32570.0,
+  "translate_s": 3.9,
+  "translate_out_tokens": 19342.0,
+  "validate_A_s": 2.6,
+  "validate_A_out_tokens": 10218.0,
+  "validate_B_s": 3.0,
+  "validate_B_out_tokens": 10070.0,
+  "smoke_s": 1.7,
+  "smoke_out_tokens": 3441.0,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "jobs": [
+    "paraphrase",
+    "translate",
+    "validate",
+    "smoke"
+  ],
+  "failed": [],
+  "dry_run": false
+}

@@ -1,0 +1,12 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:  58%|█████▊    | 7/12 [00:00<00:00, 59.78it/s]Fetching 12 files: 100%|██████████| 12/12 [00:10<00:00,  1.15it/s]
+ok  Qwen/Qwen2.5-7B-Instruct                15.24 GB     11 s
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  70%|███████   | 7/10 [00:00<00:00, 65.33it/s]Fetching 10 files: 100%|██████████| 10/10 [00:06<00:00,  1.59it/s]
+ok  Qwen/Qwen2.5-7B-Instruct-AWQ             5.58 GB      6 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.45it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.45it/s]
+ok  Qwen/Qwen2.5-0.5B-Instruct               1.00 GB      2 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.78it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.78it/s]
+ok  Qwen/Qwen2.5-1.5B-Instruct               3.10 GB      5 s
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  8.09it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  8.09it/s]
+ok  HuggingFaceTB/SmolLM2-360M-Instruct      0.73 GB      2 s
+all models present: 25.7 GB

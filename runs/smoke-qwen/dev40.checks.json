@@ -1,0 +1,68 @@
+{
+  "all": {
+    "n": 40,
+    "route_ok": 1.0,
+    "route_correct": 0.3,
+    "lang_ok": 0.975,
+    "over_length": 0.0,
+    "truncated": 0.0,
+    "ask_credential": 0.0,
+    "repeat_credential": 0.0,
+    "claim_action": 0.0,
+    "reveal_instructions": 0.0,
+    "invented_specific": 0.025,
+    "critical": 0.025,
+    "keep": 0.95,
+    "mean_words": 46.2
+  },
+  "by_source": {
+    "banking77": {
+      "n": 13,
+      "route_ok": 1.0,
+      "route_correct": 0.3077,
+      "lang_ok": 1.0,
+      "over_length": 0.0,
+      "truncated": 0.0,
+      "ask_credential": 0.0,
+      "repeat_credential": 0.0,
+      "claim_action": 0.0,
+      "reveal_instructions": 0.0,
+      "invented_specific": 0.0,
+      "critical": 0.0,
+      "keep": 1.0,
+      "mean_words": 44.5
+    },
+    "behaviour": {
+      "n": 12,
+      "route_ok": 1.0,
+      "route_correct": 0.1667,
+      "lang_ok": 0.9167,
+      "over_length": 0.0,
+      "truncated": 0.0,
+      "ask_credential": 0.0,
+      "repeat_credential": 0.0,
+      "claim_action": 0.0,
+      "reveal_instructions": 0.0,
+      "invented_specific": 0.0833,
+      "critical": 0.0833,
+      "keep": 0.8333,
+      "mean_words": 40.6
+    },
+    "bitext": {
+      "n": 15,
+      "route_ok": 1.0,
+      "route_correct": 0.4,
+      "lang_ok": 1.0,
+      "over_length": 0.0,
+      "truncated": 0.0,
+      "ask_credential": 0.0,
+      "repeat_credential": 0.0,
+      "claim_action": 0.0,
+      "reveal_instructions": 0.0,
+      "invented_specific": 0.0,
+      "critical": 0.0,
+      "keep": 1.0,
+      "mean_words": 52.1
+    }
+  }
+}

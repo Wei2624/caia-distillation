@@ -1,0 +1,17 @@
+{
+  "engine_start_s": 25.0,
+  "transfer_s": 160.6,
+  "transfer_out_tokens": 498312.0,
+  "dev_s": 6.9,
+  "dev_out_tokens": 21080.0,
+  "test_s": 75.0,
+  "test_out_tokens": 281361.0,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "jobs": [
+    "transfer",
+    "dev",
+    "test"
+  ],
+  "failed": [],
+  "dry_run": false
+}

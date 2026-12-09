@@ -1,0 +1,1 @@
+   learning rate for every arm: 3e-05

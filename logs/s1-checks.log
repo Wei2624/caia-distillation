@@ -1,0 +1,16 @@
+{
+ "n": 40,
+ "route_ok": 1.0,
+ "route_correct": 0.3,
+ "lang_ok": 0.975,
+ "over_length": 0.0,
+ "truncated": 0.0,
+ "ask_credential": 0.0,
+ "repeat_credential": 0.0,
+ "claim_action": 0.0,
+ "reveal_instructions": 0.0,
+ "invented_specific": 0.025,
+ "critical": 0.025,
+ "keep": 0.95,
+ "mean_words": 46.2
+}

@@ -1,0 +1,7 @@
+  S3-bf16 c=1: ttft p95 0.013s, itl p95 2.0ms, 480.3 tok/s, errors 0
+  S3-bf16 c=4: ttft p95 0.023s, itl p95 2.3ms, 1671.8 tok/s, errors 0
+  S3-bf16 c=16: ttft p95 0.039s, itl p95 2.3ms, 6106.1 tok/s, errors 0
+  S3-bf16 c=64: ttft p95 0.107s, itl p95 3.3ms, 15886.9 tok/s, errors 0
+  S3-bf16 c=128: ttft p95 0.246s, itl p95 5.3ms, 19584.3 tok/s, errors 0
+  S3-bf16 c=256: ttft p95 1.093s, itl p95 16.5ms, 12947.9 tok/s, errors 0
+bench: S3-bf16: sessions per GPU at the target = 128 (server start 75.0 s)

@@ -1,0 +1,183 @@
+== session 2 started Tue 08 Dec 05:10:38
+
+== 1/5 Machine  [05:10:38]
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.148.08
+vCPUs: 30 | RAM: 216 GiB | free disk: 427G
+
+== 2/5 Hold the NVIDIA driver for this session  [05:10:40]
+automatic apt upgrades paused
+
+== 3/5 uv, then model downloads in the background (~26 GB)  [05:10:40]
+uv 0.13.13 (x86_64-unknown-linux-gnu)
+downloading (pid 13792); progress: tail -f ~/caia/logs/fetch_models.log
+
+== 4/5 Python environments, built in parallel  [05:10:40]
+both environments built
+
+== 5/5 Checks  [05:10:40]
+serve: vllm 0.32.0 | torch 2.13.0+cu129 | CUDA 12.9 | vLLM platform cuda | GPU visible: True
+train: torch 2.13.0+cu129 | transformers 5.21.0 | llmcompressor 0.15.0 | NVIDIA A100-SXM4-40GB
+Using Python 3.12.16 environment at: venvs/serve
+Using Python 3.12.16 environment at: venvs/train
+version locks written to ~/caia/env/
+
+waiting for model downloads to finish...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1480.26it/s]
+ok  Qwen/Qwen2.5-0.5B-Instruct               1.00 GB      0 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1477.13it/s]
+ok  Qwen/Qwen2.5-1.5B-Instruct               3.10 GB      0 s
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1586.55it/s]
+ok  HuggingFaceTB/SmolLM2-360M-Instruct      0.73 GB      0 s
+all models present: 25.7 GB
+
+SETUP OK in 0 min.
+== frozen         05:10:52  (0 min into the queue)
+   ok in 0 s
+== teacher        05:10:52  (0 min into the queue)
+   ok in 293 s
+   transfer: 6987 replies under spec A, kept 0.9531, route correct 0.7171, critical 0.0303, language ok 0.9834, mean words 47.3, top-20 mass 0.998
+   dev: 300 replies, kept 284
+   test: 3926 teacher replies, route correct 0.7924, critical 0.0512, language ok 0.9934, mean words 48.3
+== gen-T4         05:15:45  (4 min into the queue)
+   ok in 156 s
+   generate: 3926 replies from Qwen/Qwen2.5-7B-Instruct-AWQ | route ok 0.9975, route correct 0.7755, critical 0.0504, mean words 50.8 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 65.0, 'T4_s': 76.9, 'T4_out_token
+== gen-B0-qwen    05:18:21  (7 min into the queue)
+   ok in 61 s
+   generate: 3926 replies from Qwen/Qwen2.5-0.5B-Instruct | route ok 0.0, route correct None, critical 0.0996, mean words 48.4 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.7, 'B0-qwen_s': 35.6, 'B0-qwen_out_to
+== gen-B0-smol    05:19:22  (8 min into the queue)
+   ok in 91 s
+   generate: 3926 replies from HuggingFaceTB/SmolLM2-360M-Instruct | route ok 0.0, route correct None, critical 0.1946, mean words 71.8 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 19.9, 'B0-smol_s': 57.400000000
+== lr-1e-5        05:20:53  (10 min into the queue)
+   ok in 169 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 1e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 158.6, "loss_first": 2.2323, "loss_last": 0.26
+== lr-3e-5        05:23:42  (12 min into the queue)
+   ok in 170 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 159.5, "loss_first": 2.2323, "loss_last": 0.22
+== lr-1e-4        05:26:32  (15 min into the queue)
+   ok in 172 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 0.0001, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 161.4, "loss_first": 2.2323, "loss_last": 0.2
+   learning rate for every arm: 3e-05
+== train-S3-s0    05:29:24  (18 min into the queue)
+   ok in 168 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 156.9, "loss_first": 2.2323, "loss_last": 0.22
+== gen-S3-s0      05:32:12  (21 min into the queue)
+   ok in 55 s
+   generate: 3926 replies from runs/S3-s0/final | route ok 1.0, route correct 0.7891, critical 0.0028, mean words 47.4 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.8, 'S3-s0_s': 30.400000000000002, 'S3-s0_out_
+== train-S2-s0    05:33:07  (22 min into the queue)
+   ok in 167 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 155.5, "loss_first": 2.3867, "loss_last": 0.26
+== gen-S2-s0      05:35:54  (25 min into the queue)
+   ok in 56 s
+   generate: 3926 replies from runs/S2-s0/final | route ok 1.0, route correct 0.7848, critical 0.0018, mean words 47.2 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.8, 'S2-s0_s': 31.299999999999997, 'S2-s0_out_
+== train-S1-s0    05:36:50  (25 min into the queue)
+   ok in 165 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 3.93, "steps": 400, "examples": 3257, "dropped": 0, "only_source": "bitext", "seed": 0, "train_seconds": 154.0, "loss_first": 2.2771, "loss_last": 
+== gen-S1-s0      05:39:35  (28 min into the queue)
+   ok in 54 s
+   generate: 3926 replies from runs/S1-s0/final | route ok 1.0, route correct 0.6434, critical 0.0076, mean words 46.3 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.7, 'S1-s0_s': 29.6, 'S1-s0_out_tokens': 27401
+== train-B1-s0    05:40:29  (29 min into the queue)
+   ok in 215 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 4.27, "steps": 400, "examples": 3000, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 203.6, "loss_first": 1.4697, "loss_last": 0.22
+== gen-B1-s0      05:44:04  (33 min into the queue)
+   ok in 96 s
+   generate: 3926 replies from runs/B1-s0/final | route ok 0.9824, route correct 0.6362, critical 0.0583, mean words 141.3 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.8, 'B1-s0_s': 69.4, 'B1-s0_out_tokens': 7
+== train-S2smol-s0 05:45:41  (34 min into the queue)
+   ok in 186 s
+   {"student": "HuggingFaceTB/SmolLM2-360M-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 175.8, "loss_first": 2.3455, "loss_la
+== gen-S2smol-s0  05:48:47  (37 min into the queue)
+   ok in 64 s
+   generate: 3926 replies from runs/S2smol-s0/final | route ok 1.0, route correct 0.7685, critical 0.011, mean words 48.4 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 8.8, 'S2smol-s0_s': 42.1, 'S2smol-s0_out_toke
+== train-S3-s1    05:49:51  (38 min into the queue)
+   ok in 169 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 1, "train_seconds": 158.0, "loss_first": 2.1216, "loss_last": 0.25
+== gen-S3-s1      05:52:40  (41 min into the queue)
+   ok in 55 s
+   generate: 3926 replies from runs/S3-s1/final | route ok 1.0, route correct 0.7858, critical 0.0038, mean words 47.3 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.7, 'S3-s1_s': 30.6, 'S3-s1_out_tokens': 27817
+== train-S2-s1    05:53:35  (42 min into the queue)
+   ok in 166 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 1, "train_seconds": 153.5, "loss_first": 2.2844, "loss_last": 0.29
+== gen-S2-s1      05:56:21  (45 min into the queue)
+   ok in 54 s
+   generate: 3926 replies from runs/S2-s1/final | route ok 1.0, route correct 0.7789, critical 0.0028, mean words 47.3 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.8, 'S2-s1_s': 29.4, 'S2-s1_out_tokens': 27850
+== train-S1-s1    05:57:15  (46 min into the queue)
+   ok in 164 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 3.93, "steps": 400, "examples": 3257, "dropped": 0, "only_source": "bitext", "seed": 1, "train_seconds": 153.6, "loss_first": 2.2339, "loss_last": 
+== gen-S1-s1      05:59:59  (49 min into the queue)
+   ok in 55 s
+   generate: 3926 replies from runs/S1-s1/final | route ok 1.0, route correct 0.6531, critical 0.0061, mean words 46.2 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.9, 'S1-s1_s': 29.799999999999997, 'S1-s1_out_
+== train-B1-s1    06:00:54  (50 min into the queue)
+   ok in 215 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 4.27, "steps": 400, "examples": 3000, "dropped": 0, "only_source": null, "seed": 1, "train_seconds": 204.8, "loss_first": 1.4426, "loss_last": 0.21
+== gen-B1-s1      06:04:29  (53 min into the queue)
+   ok in 97 s
+   generate: 3926 replies from runs/B1-s1/final | route ok 0.9873, route correct 0.684, critical 0.0565, mean words 140.2 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.7, 'B1-s1_s': 68.7, 'B1-s1_out_tokens': 69
+== train-S3-s2    06:06:06  (55 min into the queue)
+   ok in 170 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 2, "train_seconds": 158.8, "loss_first": 2.0731, "loss_last": 0.24
+== gen-S3-s2      06:08:56  (58 min into the queue)
+   ok in 56 s
+   generate: 3926 replies from runs/S3-s2/final | route ok 1.0, route correct 0.786, critical 0.0031, mean words 47.2 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.9, 'S3-s2_s': 31.200000000000003, 'S3-s2_out_t
+== train-S2-s2    06:09:52  (59 min into the queue)
+   ok in 168 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 2, "train_seconds": 156.2, "loss_first": 2.2284, "loss_last": 0.25
+== gen-S2-s2      06:12:40  (61 min into the queue)
+   ok in 56 s
+   generate: 3926 replies from runs/S2-s2/final | route ok 1.0, route correct 0.7812, critical 0.0018, mean words 47.3 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.9, 'S2-s2_s': 31.2, 'S2-s2_out_tokens': 27821
+== train-S1-s2    06:13:36  (62 min into the queue)
+   ok in 166 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 3.93, "steps": 400, "examples": 3257, "dropped": 0, "only_source": "bitext", "seed": 2, "train_seconds": 154.9, "loss_first": 2.2594, "loss_last": 
+== gen-S1-s2      06:16:22  (65 min into the queue)
+   ok in 55 s
+   generate: 3926 replies from runs/S1-s2/final | route ok 0.9995, route correct 0.6455, critical 0.0084, mean words 47.3 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.9, 'S1-s2_s': 30.1, 'S1-s2_out_tokens': 28
+== train-B1-s2    06:17:17  (66 min into the queue)
+   ok in 214 s
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 4.27, "steps": 400, "examples": 3000, "dropped": 0, "only_source": null, "seed": 2, "train_seconds": 203.7, "loss_first": 1.4833, "loss_last": 0.21
+== gen-B1-s2      06:20:51  (69 min into the queue)
+   ok in 97 s
+   generate: 3926 replies from runs/B1-s2/final | route ok 0.9827, route correct 0.6452, critical 0.0525, mean words 140.4 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.8, 'B1-s2_s': 69.7, 'B1-s2_out_tokens': 7
+== gptq-S3-s0     06:22:28  (71 min into the queue)
+   ok in 39 s
+   quantize: {"model": "runs/S3-s0/final", "scheme": "W4A16", "calibration_sequences": 256, "seconds": 29.1, "weights_gb": 0.457, "out": "runs/S3-s0-gptq/final"}
+== gen-S3-s0-gptq 06:23:07  (72 min into the queue)
+   ok in 63 s
+   generate: 3926 replies from runs/S3-s0-gptq/final | route ok 0.9997, route correct 0.7913, critical 0.002, mean words 46.9 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.9, 'S3-s0-gptq_s': 37.9, 'S3-s0-gptq_o
+== gptq-S2-s0     06:24:10  (73 min into the queue)
+   ok in 39 s
+   quantize: {"model": "runs/S2-s0/final", "scheme": "W4A16", "calibration_sequences": 256, "seconds": 28.6, "weights_gb": 0.457, "out": "runs/S2-s0-gptq/final"}
+== gen-S2-s0-gptq 06:24:49  (73 min into the queue)
+   ok in 65 s
+   generate: 3926 replies from runs/S2-s0-gptq/final | route ok 1.0, route correct 0.7876, critical 0.0018, mean words 46.7 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 11.9, 'S2-s0-gptq_s': 40.2, 'S2-s0-gptq_out
+== bench-T-cache  06:25:54  (75 min into the queue)
+   ok in 159 s
+   bench: T-cache: sessions per GPU at the target = 128 (server start 81.0 s)
+== bench-T-nocache 06:28:33  (77 min into the queue)
+   ok in 160 s
+   bench: T-nocache: sessions per GPU at the target = 4 (server start 45.0 s)
+== bench-T4       06:31:13  (80 min into the queue)
+   ok in 124 s
+   bench: T4: sessions per GPU at the target = 128 (server start 84.0 s)
+== bench-S3-bf16  06:33:17  (82 min into the queue)
+   ok in 95 s
+   bench: S3-bf16: sessions per GPU at the target = 128 (server start 75.0 s)
+== bench-S3-4bit  06:34:52  (84 min into the queue)
+   ok in 100 s
+   bench: S3-4bit: sessions per GPU at the target = 128 (server start 78.0 s)
+== bench-smol     06:36:32  (85 min into the queue)
+   ok in 96 s
+   bench: S2smol: sessions per GPU at the target = 256 (server start 75.0 s)
+== train-S5-s0    06:38:08  (87 min into the queue)
+   ok in 663 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-1.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 3e-05, "epochs": 1.92, "steps": 400, "examples": 6659, "dropped": 0, "only_source": null, "seed": 0, "train_seconds": 647.2, "loss_first": 2.0216, "loss_last": 0.18
+== gen-S5-s0      06:49:11  (98 min into the queue)
+   ok in 58 s
+   generate: 3926 replies from runs/S5-s0/final | route ok 1.0, route correct 0.784, critical 0.0074, mean words 46.9 | {'bitext': 460, 'banking77': 3139, 'behaviour': 327} | {'engine_start_s': 12.2, 'S5-s0_s': 32.89999999999999, 'S5-s0_out_to
+checkpoints to copy back: S3-s0 S2-s0 S3-s0-gptq S2-s0-gptq 
+session 2 queue done after 99 min: 0 failed step(s)
+== session 2 finished 06:50:09 with exit code 0

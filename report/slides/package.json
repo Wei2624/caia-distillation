@@ -1,0 +1,11 @@
+{
+  "name": "caia-slides",
+  "private": true,
+  "description": "Builds caia_distillation.pptx from report/results.json and the chart images",
+  "scripts": {
+    "build": "node build_slides.js && zip -dq caia_distillation.pptx '*/'"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  }
+}

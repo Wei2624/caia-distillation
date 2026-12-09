@@ -1,0 +1,6 @@
+  T-nocache c=1: ttft p95 0.083s, itl p95 12.2ms, 78.4 tok/s, errors 0
+  T-nocache c=4: ttft p95 0.290s, itl p95 13.6ms, 280.9 tok/s, errors 0
+  T-nocache c=16: ttft p95 1.117s, itl p95 20.1ms, 739.3 tok/s, errors 0
+  T-nocache c=64: ttft p95 4.392s, itl p95 49.4ms, 1192.6 tok/s, errors 0
+  T-nocache c=128: ttft p95 9.335s, itl p95 98.7ms, 1241.6 tok/s, errors 0
+bench: T-nocache: sessions per GPU at the target = 4 (server start 45.0 s)

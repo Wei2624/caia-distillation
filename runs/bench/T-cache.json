@@ -1,0 +1,76 @@
+{
+  "label": "T-cache",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "system": "A",
+  "dtype": "bfloat16",
+  "prefix_cache": true,
+  "max_tokens": 128,
+  "server_start_s": 81.0,
+  "sessions_per_gpu": 128,
+  "target": {
+    "ttft_p95_s": 1.0,
+    "itl_p95_s": 0.05
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 50.33,
+      "out_tok_per_s": 81.4,
+      "ttft_p50": 0.02335668799969426,
+      "ttft_p95": 0.024491827999554516,
+      "itl_p50": 0.012198362433068042,
+      "itl_p95": 0.012201969637797046,
+      "meets_target": true
+    },
+    {
+      "concurrency": 4,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 12.47,
+      "out_tok_per_s": 328.4,
+      "ttft_p50": 0.038661876000332995,
+      "ttft_p95": 0.04064907799966022,
+      "itl_p50": 0.011967207055115397,
+      "itl_p95": 0.01198025661417307,
+      "meets_target": true
+    },
+    {
+      "concurrency": 16,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 3.4,
+      "out_tok_per_s": 1204.3,
+      "ttft_p50": 0.061268425999514875,
+      "ttft_p95": 0.08267968300060602,
+      "itl_p50": 0.01278034405512033,
+      "itl_p95": 0.012840685787401655,
+      "meets_target": true
+    },
+    {
+      "concurrency": 64,
+      "requests": 128,
+      "errors": 0,
+      "wall_s": 4.6,
+      "out_tok_per_s": 3561.1,
+      "ttft_p50": 0.12691724500018609,
+      "ttft_p95": 0.27866448599979776,
+      "itl_p50": 0.016776641267717322,
+      "itl_p95": 0.016970964834643124,
+      "meets_target": true
+    },
+    {
+      "concurrency": 128,
+      "requests": 256,
+      "errors": 0,
+      "wall_s": 5.88,
+      "out_tok_per_s": 5573.4,
+      "ttft_p50": 0.17392818000007537,
+      "ttft_p95": 0.5312601839996205,
+      "itl_p50": 0.02082283238582108,
+      "itl_p95": 0.021768734653545205,
+      "meets_target": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+  T4 c=1: ttft p95 0.023s, itl p95 5.3ms, 184.6 tok/s, errors 0
+  T4 c=4: ttft p95 0.041s, itl p95 5.5ms, 706.0 tok/s, errors 0
+  T4 c=16: ttft p95 0.078s, itl p95 6.1ms, 2422.4 tok/s, errors 0
+  T4 c=64: ttft p95 0.278s, itl p95 11.9ms, 4976.9 tok/s, errors 0
+  T4 c=128: ttft p95 0.544s, itl p95 20.3ms, 5988.8 tok/s, errors 0
+bench: T4: sessions per GPU at the target = 128 (server start 84.0 s)

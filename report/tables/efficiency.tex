@@ -1,0 +1,15 @@
+\begin{tabular}{@{}l r rr rr r@{}}
+\toprule
+ & Weights & \multicolumn{2}{c}{1 session} & \multicolumn{2}{c}{128 sessions} & Sessions meeting \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Configuration & GiB & TTFT ms & ITL ms & ITL p95 ms & k tok/s & target / tested \\
+\midrule
+Teacher 7B bf16, no prefix cache & 14.29 & 82 & 12.2 & 98.7 & 1.2 & 4 / 128 \\
+Teacher 7B bf16, prefix cache & 14.29 & 23 & 12.2 & 21.8 & 5.6 & 192 / 256 \\
+Teacher 7B AWQ 4-bit & 5.29 & 22 & 5.3 & 20.3 & 6.0 & 128$^\ast$ / 128 \\
+Student 0.5B bf16 (S3) & 0.93 & 12 & 2.0 & 5.3 & 19.6 & 128 / 256 \\
+Student 0.5B GPTQ 4-bit (S3) & 0.43 & 13 & 2.1 & 5.1 & 20.0 & 128 / 256 \\
+Student 0.5B GPTQ 4-bit (S6) & 0.43 & 13 & 2.1 & 5.3 & 19.5 & 256$^\ast$ / 256 \\
+SmolLM2-360M bf16 (S2) & 0.67 & 14 & 2.2 & 5.2 & 20.1 & 256$^\ast$ / 256 \\
+\bottomrule
+\end{tabular}

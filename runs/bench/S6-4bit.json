@@ -1,0 +1,100 @@
+{
+  "label": "S6-4bit",
+  "model": "runs/S6-s0-gptq/final",
+  "system": "student",
+  "dtype": "auto",
+  "prefix_cache": true,
+  "max_tokens": 128,
+  "server_start_s": 81.0,
+  "sessions_per_gpu": 256,
+  "target": {
+    "ttft_p95_s": 1.0,
+    "itl_p95_s": 0.05
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 9.04,
+      "out_tok_per_s": 453.1,
+      "ttft_p50": 0.013114995000023555,
+      "ttft_p95": 0.013918305000061082,
+      "itl_p50": 0.002111638834645691,
+      "itl_p95": 0.002114643417323214,
+      "meets_target": true
+    },
+    {
+      "concurrency": 4,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 2.46,
+      "out_tok_per_s": 1664.3,
+      "ttft_p50": 0.023365882000007332,
+      "ttft_p95": 0.025239043000055972,
+      "itl_p50": 0.0022412168897639148,
+      "itl_p95": 0.0022452906929124657,
+      "meets_target": true
+    },
+    {
+      "concurrency": 16,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 0.7,
+      "out_tok_per_s": 5849.8,
+      "ttft_p50": 0.04334204600013436,
+      "ttft_p95": 0.044251760000179274,
+      "itl_p50": 0.0023970979055134446,
+      "itl_p95": 0.0024399795118112285,
+      "meets_target": true
+    },
+    {
+      "concurrency": 64,
+      "requests": 128,
+      "errors": 0,
+      "wall_s": 1.16,
+      "out_tok_per_s": 14147.9,
+      "ttft_p50": 0.10256701100001919,
+      "ttft_p95": 0.11523907299988423,
+      "itl_p50": 0.003690368598425295,
+      "itl_p95": 0.003767444795275377,
+      "meets_target": true
+    },
+    {
+      "concurrency": 128,
+      "requests": 256,
+      "errors": 0,
+      "wall_s": 1.68,
+      "out_tok_per_s": 19471.6,
+      "ttft_p50": 0.17125382099993658,
+      "ttft_p95": 0.25133407099997385,
+      "itl_p50": 0.005134582763778916,
+      "itl_p95": 0.005310352976377587,
+      "meets_target": true
+    },
+    {
+      "concurrency": 192,
+      "requests": 384,
+      "errors": 0,
+      "wall_s": 3.88,
+      "out_tok_per_s": 12669.4,
+      "ttft_p50": 0.2630275270000766,
+      "ttft_p95": 0.48253691499985507,
+      "itl_p50": 0.013028865472440126,
+      "itl_p95": 0.013309242110236074,
+      "meets_target": true
+    },
+    {
+      "concurrency": 256,
+      "requests": 512,
+      "errors": 0,
+      "wall_s": 5.17,
+      "out_tok_per_s": 12667.7,
+      "ttft_p50": 0.428876229000025,
+      "ttft_p95": 0.92785746200002,
+      "itl_p50": 0.016665986448818036,
+      "itl_p95": 0.017436944622046913,
+      "meets_target": true
+    }
+  ]
+}

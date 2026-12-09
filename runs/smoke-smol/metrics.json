@@ -1,0 +1,35 @@
+{
+  "student": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "mode": "ce",
+  "alpha": 0.0,
+  "lr": 3e-05,
+  "epochs": 1.0,
+  "steps": 3,
+  "examples": 48,
+  "dropped": 0,
+  "train_seconds": 1.4,
+  "log": [
+    {
+      "step": 1,
+      "loss": 2.4432,
+      "ce": 2.4432,
+      "kl": 0.0,
+      "lr": 2.25e-05,
+      "s": 0.9
+    },
+    {
+      "step": 3,
+      "loss": 2.3317,
+      "ce": 2.3317,
+      "kl": 0.0,
+      "lr": 0.0,
+      "s": 1.4
+    }
+  ],
+  "loss_first": 2.4432,
+  "loss_last": 2.3317,
+  "finite": true,
+  "peak_mem_gb": 9.44,
+  "dev_before": {},
+  "kd_top1_matches_reply": null
+}

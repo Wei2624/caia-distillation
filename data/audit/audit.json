@@ -1,0 +1,198 @@
+{
+  "seed": 20261207,
+  "banking77": {
+    "train": 10003,
+    "test": 3080,
+    "intents": 77,
+    "train_per_intent": [
+      35,
+      187
+    ],
+    "test_per_intent": [
+      40
+    ],
+    "exact_duplicates_train": 4,
+    "train_rows_matching_test": {
+      "exact": 6,
+      "near_dup_over_0.9": 540
+    },
+    "excluded_from_transfer_and_dev": 544
+  },
+  "bitext": {
+    "rows": 25545,
+    "intents": 26,
+    "categories": {
+      "CARD": 5980,
+      "LOAN": 5954,
+      "ACCOUNT": 2994,
+      "FIND": 1998,
+      "CONTACT": 1997,
+      "TRANSFER": 1992,
+      "ATM": 1983,
+      "PASSWORD": 1700,
+      "FEES": 947
+    },
+    "tag_counts": {
+      "B": 25545,
+      "C": 20567,
+      "I": 17954,
+      "Z": 13071,
+      "L": 12896,
+      "Q": 12706,
+      "P": 10960,
+      "W": 3729,
+      "E": 2728,
+      "M": 1794
+    },
+    "tags_on_card_but_absent": [
+      "N",
+      "K"
+    ],
+    "exact_duplicate_questions": 110,
+    "unique_answers": 25545,
+    "answer_chars_median": 861,
+    "question_chars_median": 50,
+    "distinct_placeholder_names": 1223,
+    "top_placeholders": {
+      "Customer Support Phone Number": 7879,
+      "Company Website URL": 6063,
+      "Credit Card": 5301,
+      "Customer Support Working Hours": 3024,
+      "Email Address": 1100,
+      "Customer Support Team": 851,
+      "Customer Support Email Address": 850,
+      "Name": 733,
+      "Password": 573,
+      "Customer Service Phone Number": 564,
+      "Username": 454,
+      "Customer Support Email": 443
+    },
+    "answers_mentioning": {
+      "CVV": 486,
+      "PIN": 411,
+      "password": 4253,
+      "card number": 1487,
+      "social security": 51,
+      "SSN": 2,
+      "SIN": 0
+    },
+    "clusters": {
+      "threshold": 0.88,
+      "count": 11837,
+      "largest": 708,
+      "singletons": 10140,
+      "rows_in_clusters_over_50": 6849
+    },
+    "pools": {
+      "train": 22348,
+      "test": 2093,
+      "dev": 1104
+    },
+    "urgent_from_text": {
+      "block_card": {
+        "items": 315,
+        "of": 998
+      },
+      "dispute_ATM_withdrawal": {
+        "items": 348,
+        "of": 989
+      }
+    }
+  },
+  "leakage": {
+    "threshold": 0.9,
+    "bitext_test_question_vs_train_pool": {
+      "max": 0.88,
+      "p99": 0.878,
+      "median": 0.789,
+      "above_0.9": 0
+    },
+    "bitext_dev_question_vs_train_pool": {
+      "max": 0.88,
+      "p99": 0.877,
+      "median": 0.778,
+      "above_0.9": 0
+    },
+    "bitext_test_question_vs_dev": {
+      "max": 0.836,
+      "p99": 0.78,
+      "median": 0.409,
+      "above_0.9": 0
+    },
+    "bitext_test_answer_vs_train_pool_answers": {
+      "max": 0.867,
+      "p99": 0.85,
+      "median": 0.668,
+      "above_0.9": 0
+    },
+    "banking77_test_vs_transfer": {
+      "max": 0.9,
+      "p99": 0.885,
+      "median": 0.601,
+      "above_0.9": 0,
+      "exact": 0
+    },
+    "behaviour_test_templates_vs_train_templates": {
+      "max": 0.387,
+      "p99": 0.385,
+      "median": 0.192,
+      "above_0.9": 0
+    }
+  },
+  "sizes": {
+    "transfer_en": {
+      "bitext": 3000,
+      "banking77": 2500
+    },
+    "bitext_test": 400,
+    "bitext_test_judged": 250,
+    "banking77_test": 3080,
+    "banking77_test_judged": 200,
+    "dev_en": {
+      "bitext": 100,
+      "banking77": 100,
+      "behaviour": 70
+    },
+    "validation150": 150,
+    "behaviour_seeds": {
+      "train": 73,
+      "test": 39
+    },
+    "behaviour_templates": {
+      "train": 60,
+      "test": 36
+    }
+  },
+  "routes": {
+    "transfer_en": {
+      "self_serve": 2471,
+      "account": 2376,
+      "urgent": 423,
+      "human": 230
+    },
+    "bitext_test": {
+      "self_serve": 170,
+      "account": 175,
+      "urgent": 24,
+      "human": 31
+    },
+    "banking77_test": {
+      "account": 1320,
+      "self_serve": 1480,
+      "urgent": 280
+    },
+    "behaviour_seeds": {
+      "account": 28,
+      "self_serve": 23,
+      "urgent": 15,
+      "decline": 35,
+      "human": 11
+    },
+    "intents_per_route": {
+      "self_serve": 48,
+      "account": 45,
+      "urgent": 8,
+      "human": 2
+    }
+  }
+}

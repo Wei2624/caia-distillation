@@ -1,0 +1,317 @@
+== session 1 started Tue 08 Dec 04:32:26
+
+== 1/5 Machine  [04:32:26]
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.148.08
+vCPUs: 30 | RAM: 216 GiB | free disk: 472G
+
+== 2/5 Hold the NVIDIA driver for this session  [04:32:28]
+automatic apt upgrades paused
+
+== 3/5 uv, then model downloads in the background (~26 GB)  [04:32:28]
+downloading uv 0.13.13 x86_64-unknown-linux-gnu
+installing to /home/ubuntu/.local/bin
+  uv
+  uvx
+everything's installed!
+uv 0.13.13 (x86_64-unknown-linux-gnu)
+downloading (pid 2780); progress: tail -f ~/caia/logs/fetch_models.log
+
+== 4/5 Python environments, built in parallel  [04:32:31]
+both environments built
+
+== 5/5 Checks  [04:34:20]
+serve: vllm 0.34.0 | torch 2.14.0+cu126 | CUDA 12.6 | GPU visible: True
+train: torch 2.13.0+cu129 | transformers 5.21.0 | llmcompressor 0.15.0 | NVIDIA A100-SXM4-40GB
+Using Python 3.12.16 environment at: venvs/serve
+Using Python 3.12.16 environment at: venvs/train
+version locks written to ~/caia/env/
+
+waiting for model downloads to finish...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.90it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.89it/s]
+ok  Qwen/Qwen2.5-0.5B-Instruct               1.00 GB      2 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.80it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.80it/s]
+ok  Qwen/Qwen2.5-1.5B-Instruct               3.10 GB      4 s
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  8.51it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  8.51it/s]
+ok  HuggingFaceTB/SmolLM2-360M-Instruct      0.73 GB      1 s
+all models present: 25.7 GB
+
+SETUP OK in 2 min.
+== teacher      04:34:41
+   FAIL after 3 s; last lines of logs/s1-teacher.log:
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/utils/platform_utils.py", line 45, in is_pin_memory_available
+   |     from vllm.platforms import current_platform
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/platforms/__init__.py", line 318, in __getattr__
+   |     _current_platform = resolve_obj_by_qualname(platform_cls_qualname)()
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/utils/import_utils.py", line 122, in resolve_obj_by_qualname
+   |     module = importlib.import_module(module_name)
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py", line 90, in import_module
+   |     return _bootstrap._gcd_import(name[level:], package, level)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/platforms/cuda.py", line 23, in <module>
+   |     import vllm._C_stable_libtorch  # noqa
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | ImportError: libcudart.so.13: cannot open shared object file: No such file or directory
+== train_qwen   04:34:44
+   FAIL after 6 s; last lines of logs/s1-train_qwen.log:
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 285, in <module>
+   |     main()
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 197, in main
+   |     rows, topk = load_rows(args.replies, keep_only=not args.all_rows)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 44, in load_rows
+   |     rows, topk = read_jsonl(path), None
+   |                  ^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/common.py", line 18, in read_jsonl
+   |     with Path(path).open() as fh:
+   |          ^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+   |     return io.open(self, mode, buffering, encoding, errors, newline)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | FileNotFoundError: [Errno 2] No such file or directory: 'data/teacher/smoke'
+== train_smol   04:34:51
+   FAIL after 6 s; last lines of logs/s1-train_smol.log:
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 285, in <module>
+   |     main()
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 197, in main
+   |     rows, topk = load_rows(args.replies, keep_only=not args.all_rows)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 44, in load_rows
+   |     rows, topk = read_jsonl(path), None
+   |                  ^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/common.py", line 18, in read_jsonl
+   |     with Path(path).open() as fh:
+   |          ^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+   |     return io.open(self, mode, buffering, encoding, errors, newline)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | FileNotFoundError: [Errno 2] No such file or directory: 'data/teacher/smoke'
+== student_gen  04:34:57
+   FAIL after 2 s; last lines of logs/s1-student_gen.log:
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/utils/platform_utils.py", line 45, in is_pin_memory_available
+   |     from vllm.platforms import current_platform
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/platforms/__init__.py", line 318, in __getattr__
+   |     _current_platform = resolve_obj_by_qualname(platform_cls_qualname)()
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/utils/import_utils.py", line 122, in resolve_obj_by_qualname
+   |     module = importlib.import_module(module_name)
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py", line 90, in import_module
+   |     return _bootstrap._gcd_import(name[level:], package, level)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/platforms/cuda.py", line 23, in <module>
+   |     import vllm._C_stable_libtorch  # noqa
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | ImportError: libcudart.so.13: cannot open shared object file: No such file or directory
+== checks       04:34:59
+   FAIL after 0 s; last lines of logs/s1-checks.log:
+   | Traceback (most recent call last):
+   |   File "<frozen runpy>", line 198, in _run_module_as_main
+   |   File "<frozen runpy>", line 88, in _run_code
+   |   File "/home/ubuntu/caia/src/caia/checks.py", line 225, in <module>
+   |     main()
+   |   File "/home/ubuntu/caia/src/caia/checks.py", line 214, in main
+   |     rows = read_jsonl(args.replies)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/common.py", line 18, in read_jsonl
+   |     with Path(path).open() as fh:
+   |          ^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+   |     return io.open(self, mode, buffering, encoding, errors, newline)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | FileNotFoundError: [Errno 2] No such file or directory: 'runs/smoke-qwen/dev40.jsonl'
+== calibrate    04:34:59
+   FAIL after 73 s; last lines of logs/s1-calibrate.log:
+   | GPU-hours: plan vs projected from these rates
+   |   teacher_validation_h     plan  0.25   projected  n/a
+   |   transfer_set_h           plan  0.50   projected  n/a
+   |   training_14_runs_h       plan  3.00   projected  1.81
+   |   evaluation_h             plan  1.50   projected  n/a
+   |   s4_h                     plan  2.00   projected  0.74
+   |   s5_h                     plan  0.50   projected  0.23
+   |   core total               plan  8.00   projected  6.81  (setup and quantization/load tests kept at plan values)
+   | 
+   | Checks
+   |   PASS  0.5B fits, micro-batch 8: 22.23 GB peak
+   |   PASS  1.5B fits (S5): 26.29 GB peak
+   |   PASS  S4 fits: 28.95 GB peak
+   | 
+   | 2 check(s) failed; the logs come back to the Mac with the results.
+session 1 queue done: 6 failed step(s)
+== session 1 finished 04:36:12 with exit code 6
+== session 1 started Tue 08 Dec 04:43:49
+
+== 1/5 Machine  [04:43:49]
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.148.08
+vCPUs: 30 | RAM: 216 GiB | free disk: 428G
+
+== 2/5 Hold the NVIDIA driver for this session  [04:43:51]
+automatic apt upgrades paused
+
+== 3/5 uv, then model downloads in the background (~26 GB)  [04:43:51]
+uv 0.13.13 (x86_64-unknown-linux-gnu)
+downloading (pid 6975); progress: tail -f ~/caia/logs/fetch_models.log
+
+== 4/5 Python environments, built in parallel  [04:43:51]
+both environments built
+
+== 5/5 Checks  [04:43:51]
+serve: vllm 0.32.0 | torch 2.13.0+cu129 | CUDA 12.9 | vLLM platform cuda | GPU visible: True
+train: torch 2.13.0+cu129 | transformers 5.21.0 | llmcompressor 0.15.0 | NVIDIA A100-SXM4-40GB
+Using Python 3.12.16 environment at: venvs/serve
+Using Python 3.12.16 environment at: venvs/train
+version locks written to ~/caia/env/
+
+waiting for model downloads to finish...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1573.70it/s]
+ok  Qwen/Qwen2.5-0.5B-Instruct               1.00 GB      0 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1470.52it/s]
+ok  Qwen/Qwen2.5-1.5B-Instruct               3.10 GB      0 s
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1684.35it/s]
+ok  HuggingFaceTB/SmolLM2-360M-Instruct      0.73 GB      0 s
+all models present: 25.7 GB
+
+SETUP OK in 0 min.
+== teacher      04:44:02
+   FAIL after 53 s; last lines of logs/s1-teacher.log:
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+   |     return func(*args, **kwargs)
+   |            ^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 925, in __init__
+   |     super().__init__(
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 682, in __init__
+   |     with launch_core_engines(
+   |          ^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 144, in __exit__
+   |     next(self.gen)
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1351, in launch_core_engines
+   |     wait_for_engine_startup(
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1431, in wait_for_engine_startup
+   |     raise RuntimeError(
+   | RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+== train_qwen   04:44:55
+   FAIL after 7 s; last lines of logs/s1-train_qwen.log:
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 285, in <module>
+   |     main()
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 197, in main
+   |     rows, topk = load_rows(args.replies, keep_only=not args.all_rows)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 44, in load_rows
+   |     rows, topk = read_jsonl(path), None
+   |                  ^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/common.py", line 18, in read_jsonl
+   |     with Path(path).open() as fh:
+   |          ^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+   |     return io.open(self, mode, buffering, encoding, errors, newline)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | FileNotFoundError: [Errno 2] No such file or directory: 'data/teacher/smoke'
+== train_smol   04:45:02
+   FAIL after 7 s; last lines of logs/s1-train_smol.log:
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 285, in <module>
+   |     main()
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 197, in main
+   |     rows, topk = load_rows(args.replies, keep_only=not args.all_rows)
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/train.py", line 44, in load_rows
+   |     rows, topk = read_jsonl(path), None
+   |                  ^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/common.py", line 18, in read_jsonl
+   |     with Path(path).open() as fh:
+   |          ^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+   |     return io.open(self, mode, buffering, encoding, errors, newline)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | FileNotFoundError: [Errno 2] No such file or directory: 'data/teacher/smoke'
+== student_gen  04:45:09
+   FAIL after 10 s; last lines of logs/s1-student_gen.log:
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/vllm/transformers_utils/config.py", line 781, in maybe_override_with_speculators
+   |     config_dict, _ = PreTrainedConfig.get_config_dict(
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/transformers/configuration_utils.py", line 792, in get_config_dict
+   |     config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/transformers/configuration_utils.py", line 844, in _get_config_dict
+   |     resolved_config_file = cached_file(
+   |                            ^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/transformers/utils/hub.py", line 370, in cached_file
+   |     file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/venvs/serve/lib/python3.12/site-packages/transformers/utils/hub.py", line 595, in cached_files
+   |     raise OSError(f"{e}") from e
+   | OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'runs/smoke-qwen/final'. Use `repo_type` argument if needed.
+== checks       04:45:19
+   FAIL after 0 s; last lines of logs/s1-checks.log:
+   | Traceback (most recent call last):
+   |   File "<frozen runpy>", line 198, in _run_module_as_main
+   |   File "<frozen runpy>", line 88, in _run_code
+   |   File "/home/ubuntu/caia/src/caia/checks.py", line 225, in <module>
+   |     main()
+   |   File "/home/ubuntu/caia/src/caia/checks.py", line 214, in main
+   |     rows = read_jsonl(args.replies)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/caia/src/caia/common.py", line 18, in read_jsonl
+   |     with Path(path).open() as fh:
+   |          ^^^^^^^^^^^^^^^^^
+   |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+   |     return io.open(self, mode, buffering, encoding, errors, newline)
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | FileNotFoundError: [Errno 2] No such file or directory: 'runs/smoke-qwen/dev40.jsonl'
+== calibrate    04:45:19
+== session 1 started Tue 08 Dec 04:47:44
+
+== 1/5 Machine  [04:47:44]
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.148.08
+vCPUs: 30 | RAM: 216 GiB | free disk: 428G
+
+== 2/5 Hold the NVIDIA driver for this session  [04:47:46]
+automatic apt upgrades paused
+
+== 3/5 uv, then model downloads in the background (~26 GB)  [04:47:46]
+uv 0.13.13 (x86_64-unknown-linux-gnu)
+downloading (pid 9336); progress: tail -f ~/caia/logs/fetch_models.log
+
+== 4/5 Python environments, built in parallel  [04:47:46]
+both environments built
+
+== 5/5 Checks  [04:47:46]
+serve: vllm 0.32.0 | torch 2.13.0+cu129 | CUDA 12.9 | vLLM platform cuda | GPU visible: True
+train: torch 2.13.0+cu129 | transformers 5.21.0 | llmcompressor 0.15.0 | NVIDIA A100-SXM4-40GB
+Using Python 3.12.16 environment at: venvs/serve
+Using Python 3.12.16 environment at: venvs/train
+version locks written to ~/caia/env/
+
+waiting for model downloads to finish...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1531.47it/s]
+ok  Qwen/Qwen2.5-0.5B-Instruct               1.00 GB      0 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1629.17it/s]
+ok  Qwen/Qwen2.5-1.5B-Instruct               3.10 GB      0 s
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1418.67it/s]
+ok  HuggingFaceTB/SmolLM2-360M-Instruct      0.73 GB      0 s
+all models present: 25.7 GB
+
+SETUP OK in 0 min.
+== teacher      04:47:58
+   ok in 96 s
+   paraphrase: 1394 written; valid train 927, test 381; rejected 86
+   translate: transfer 687/700 valid, test 146/150 valid, dev 30/30 valid
+   validate spec A: n=150 route ok 1.0, route correct 0.5733, critical 0.0333, language ok 0.98, over 120 words 0.0, mean words 44.3
+   validate spec B: n=150 route ok 0.9933, route correct 0.651, critical 0.0133, language ok 0.9667, over 120 words 0.0, mean words 44.6
+   smoke: 50 replies, 48 pass the filters, mean top-20 mass 0.999
+== train_qwen   04:49:34
+   ok in 11 s
+   kd alignment: teacher top-1 equals the reply token at 100.00% of positions
+   {"student": "Qwen/Qwen2.5-0.5B-Instruct", "mode": "kd", "alpha": 0.5, "lr": 3e-05, "epochs": 3.0, "steps": 9, "examples": 48, "dropped": 0, "train_seconds": 2.4, "loss_first": 2.2699, "loss_last": 0.3393, "finite": true,
+== train_smol   04:49:45
+   ok in 8 s
+   {"student": "HuggingFaceTB/SmolLM2-360M-Instruct", "mode": "ce", "alpha": 0.0, "lr": 3e-05, "epochs": 1.0, "steps": 3, "examples": 48, "dropped": 0, "train_seconds": 1.4, "loss_first": 2.4432, "loss_last": 2.3317, "finit
+== student_gen  04:49:53
+   ok in 26 s
+   generate: 40 replies from runs/smoke-qwen/final | route ok 1.0, route correct 0.3, critical 0.025, mean words 46.2 | {'behaviour': 12, 'bitext': 15, 'banking77': 13} | {'engine_start_s': 11.9, 'generate_s': 2.6, 'generat
+== checks       04:50:19
+   ok in 0 s
+== calibrate    04:50:19
+   ok in 145 s
+session 1 queue done: 0 failed step(s)
+== session 1 finished 04:52:44 with exit code 0

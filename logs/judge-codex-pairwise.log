@@ -1,0 +1,10 @@
+codex pairwise: 40 calls planned, 40 to run, 4 at a time
+  5/40 calls done, 150 grades, 0 failed, 0.8 min
+  10/40 calls done, 300 grades, 0 failed, 1.2 min
+  15/40 calls done, 450 grades, 0 failed, 1.7 min
+  20/40 calls done, 592 grades, 0 failed, 2.2 min
+  25/40 calls done, 742 grades, 0 failed, 2.8 min
+  30/40 calls done, 892 grades, 0 failed, 3.2 min
+  35/40 calls done, 1042 grades, 0 failed, 3.8 min
+  40/40 calls done, 1184 grades, 0 failed, 4.1 min
+{"judge": "codex", "set": "pairwise", "ok": 40, "failed": 0, "units": 1184, "minutes": 4.1}

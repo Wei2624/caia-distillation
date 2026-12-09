@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "params_b": 1.544,
+  "vocab": 151936,
+  "micro_batch": 4,
+  "seq_len": 512,
+  "grad_ckpt": true,
+  "steps": 10,
+  "tokens_per_s": 8247.8,
+  "step_s": 0.248,
+  "peak_mem_gb": 26.29,
+  "loss_finite": true,
+  "task": "large",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.13.0+cu129",
+  "gpu_total_gb": 42.4
+}

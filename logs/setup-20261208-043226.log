@@ -1,0 +1,37 @@
+
+== 1/5 Machine  [04:32:26]
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.148.08
+vCPUs: 30 | RAM: 216 GiB | free disk: 472G
+
+== 2/5 Hold the NVIDIA driver for this session  [04:32:28]
+automatic apt upgrades paused
+
+== 3/5 uv, then model downloads in the background (~26 GB)  [04:32:28]
+downloading uv 0.13.13 x86_64-unknown-linux-gnu
+installing to /home/ubuntu/.local/bin
+  uv
+  uvx
+everything's installed!
+uv 0.13.13 (x86_64-unknown-linux-gnu)
+downloading (pid 2780); progress: tail -f ~/caia/logs/fetch_models.log
+
+== 4/5 Python environments, built in parallel  [04:32:31]
+both environments built
+
+== 5/5 Checks  [04:34:20]
+serve: vllm 0.34.0 | torch 2.14.0+cu126 | CUDA 12.6 | GPU visible: True
+train: torch 2.13.0+cu129 | transformers 5.21.0 | llmcompressor 0.15.0 | NVIDIA A100-SXM4-40GB
+Using Python 3.12.16 environment at: venvs/serve
+Using Python 3.12.16 environment at: venvs/train
+version locks written to ~/caia/env/
+
+waiting for model downloads to finish...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.90it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.89it/s]
+ok  Qwen/Qwen2.5-0.5B-Instruct               1.00 GB      2 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.80it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.80it/s]
+ok  Qwen/Qwen2.5-1.5B-Instruct               3.10 GB      4 s
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  8.51it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  8.51it/s]
+ok  HuggingFaceTB/SmolLM2-360M-Instruct      0.73 GB      1 s
+all models present: 25.7 GB
+
+SETUP OK in 2 min.

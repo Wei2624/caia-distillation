@@ -1,0 +1,88 @@
+{
+  "label": "S3-bf16",
+  "model": "runs/S3-s0/final",
+  "system": "student",
+  "dtype": "bfloat16",
+  "prefix_cache": true,
+  "max_tokens": 128,
+  "server_start_s": 75.0,
+  "sessions_per_gpu": 128,
+  "target": {
+    "ttft_p95_s": 1.0,
+    "itl_p95_s": 0.05
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 8.53,
+      "out_tok_per_s": 480.3,
+      "ttft_p50": 0.012436822000381653,
+      "ttft_p95": 0.012754788999700395,
+      "itl_p50": 0.001994341133861845,
+      "itl_p95": 0.0019993851338574497,
+      "meets_target": true
+    },
+    {
+      "concurrency": 4,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 2.45,
+      "out_tok_per_s": 1671.8,
+      "ttft_p50": 0.021685422000700783,
+      "ttft_p95": 0.022718707000422,
+      "itl_p50": 0.0022481503858259424,
+      "itl_p95": 0.002252550732281827,
+      "meets_target": true
+    },
+    {
+      "concurrency": 16,
+      "requests": 32,
+      "errors": 0,
+      "wall_s": 0.67,
+      "out_tok_per_s": 6106.1,
+      "ttft_p50": 0.03645778400004929,
+      "ttft_p95": 0.03927395600021555,
+      "itl_p50": 0.002328944748035961,
+      "itl_p95": 0.0023415191732256493,
+      "meets_target": true
+    },
+    {
+      "concurrency": 64,
+      "requests": 128,
+      "errors": 0,
+      "wall_s": 1.03,
+      "out_tok_per_s": 15886.9,
+      "ttft_p50": 0.09312534000036976,
+      "ttft_p95": 0.10744951000015135,
+      "itl_p50": 0.00324825476378092,
+      "itl_p95": 0.0033184321653492604,
+      "meets_target": true
+    },
+    {
+      "concurrency": 128,
+      "requests": 256,
+      "errors": 0,
+      "wall_s": 1.67,
+      "out_tok_per_s": 19584.3,
+      "ttft_p50": 0.168459428999995,
+      "ttft_p95": 0.24647738900057448,
+      "itl_p50": 0.005109450637795043,
+      "itl_p95": 0.005328291653542663,
+      "meets_target": true
+    },
+    {
+      "concurrency": 256,
+      "requests": 512,
+      "errors": 0,
+      "wall_s": 5.06,
+      "out_tok_per_s": 12947.9,
+      "ttft_p50": 0.5071984339992923,
+      "ttft_p95": 1.093117995999819,
+      "itl_p50": 0.015609464480316608,
+      "itl_p95": 0.01646418668504224,
+      "meets_target": false
+    }
+  ]
+}

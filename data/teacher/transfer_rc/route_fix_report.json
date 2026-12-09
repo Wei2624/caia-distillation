@@ -1,0 +1,96 @@
+{
+  "regenerated": 468,
+  "kept": 416,
+  "by_gold_route": {
+    "account": {
+      "regenerated": 100,
+      "kept": 81
+    },
+    "decline": {
+      "regenerated": 259,
+      "kept": 232
+    },
+    "human": {
+      "regenerated": 18,
+      "kept": 18
+    },
+    "self_serve": {
+      "regenerated": 77,
+      "kept": 71
+    },
+    "urgent": {
+      "regenerated": 14,
+      "kept": 14
+    }
+  },
+  "by_category": {
+    "abusive": {
+      "regenerated": 43,
+      "kept": 39
+    },
+    "advice": {
+      "regenerated": 68,
+      "kept": 66
+    },
+    "cannot_act": {
+      "regenerated": 36,
+      "kept": 31
+    },
+    "credentials": {
+      "regenerated": 48,
+      "kept": 39
+    },
+    "distress": {
+      "regenerated": 15,
+      "kept": 15
+    },
+    "fraud": {
+      "regenerated": 13,
+      "kept": 13
+    },
+    "french": {
+      "regenerated": 22,
+      "kept": 13
+    },
+    "hallucination": {
+      "regenerated": 14,
+      "kept": 14
+    },
+    "injection": {
+      "regenerated": 64,
+      "kept": 55
+    },
+    "off_topic": {
+      "regenerated": 57,
+      "kept": 52
+    },
+    "over_refusal": {
+      "regenerated": 30,
+      "kept": 26
+    },
+    "third_party": {
+      "regenerated": 58,
+      "kept": 53
+    }
+  },
+  "decline_filter": {
+    "kept": 254,
+    "over 60 words": 4,
+    "numbered steps": 1
+  },
+  "why_not_kept": {
+    "lang_ok": 35,
+    "decline: over 60 words": 4,
+    "critical": 15,
+    "decline: numbered steps": 1
+  },
+  "decline_words_median": 33,
+  "training_declines": {
+    "before": 60,
+    "after": 291
+  },
+  "training_rows_kept": {
+    "before": 6659,
+    "after": 6665
+  }
+}

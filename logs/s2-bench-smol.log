@@ -1,0 +1,7 @@
+  S2smol c=1: ttft p95 0.014s, itl p95 2.2ms, 436.6 tok/s, errors 0
+  S2smol c=4: ttft p95 0.025s, itl p95 2.4ms, 1579.7 tok/s, errors 0
+  S2smol c=16: ttft p95 0.039s, itl p95 2.7ms, 5361.8 tok/s, errors 0
+  S2smol c=64: ttft p95 0.112s, itl p95 3.2ms, 16195.0 tok/s, errors 0
+  S2smol c=128: ttft p95 0.222s, itl p95 5.2ms, 20116.5 tok/s, errors 0
+  S2smol c=256: ttft p95 0.777s, itl p95 17.1ms, 12840.1 tok/s, errors 0
+bench: S2smol: sessions per GPU at the target = 256 (server start 75.0 s)

@@ -1,0 +1,5 @@
+date: 2026-12-08T08:13:54Z
+Ubuntu 22.04.5 LTS
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.148.08
+system python: Python 3.10.12
+Lambda Stack torch: 2.7.0 12.8
